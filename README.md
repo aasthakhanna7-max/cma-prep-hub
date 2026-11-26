@@ -10,7 +10,14 @@ An independent study hub for the **Certified Master Anaplanner (CMA)** exam.
 - **Overview:** an exam-readiness score, progress per domain and a 6-week study plan.
 - **Notebook:** every flagged or annotated reading in one place, with a Markdown export.
 
-Progress and notes are stored only in your own browser (`localStorage`). Use **Back up progress** in the Notebook to move them to another device.
+Progress and notes are saved in your browser. Once accounts are switched on, signing in (with Google or email) saves them to your own private account so they follow you to every device. You can also use **Back up progress** in the Notebook to move them by file.
+
+## Accounts and sync
+
+Sign-in uses [Firebase](https://firebase.google.com/) Authentication, and progress is stored in Cloud Firestore. Both are on Firebase's free Spark plan.
+
+- `firebase-config.js` holds the Firebase web app config. While it is `null`, the site runs without accounts.
+- `firestore.rules` lets each signed-in person read and write only `users/{their uid}`. Paste it into Firestore → Rules.
 
 The whole site is one static `index.html` file with no build step.
 
