@@ -1,14 +1,10 @@
-// Firebase project settings for sign-in and cloud sync.
+// Firebase project settings for sign-in, cloud sync and leaderboards.
 // These values are public identifiers, not secrets; access is protected by firestore.rules.
-// While this is null, the hub works without accounts and saves progress in each visitor's browser.
-window.CMA_FIREBASE_CONFIG = null;
-/* Replace null with the config from Firebase console → Project settings → Your apps → Web app, e.g.
 window.CMA_FIREBASE_CONFIG = {
-  apiKey: "...",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "...",
-  appId: "..."
+  apiKey: "AIzaSyC6GAJvRXC55PJJSAXYSBIR2AgcZd8Pb6s",
+  authDomain: "cma-prep-hub.firebaseapp.com",
+  projectId: "cma-prep-hub",
+  storageBucket: "cma-prep-hub.firebasestorage.app",
+  messagingSenderId: "202386693141",
+  appId: "1:202386693141:web:2939022af4a480e3cd421c"
 };
-*/
