@@ -16,238 +16,225 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
-/* Layout: dark exam-board band on top; persistent syllabus rail (domains 01–14) on the left; one view at a time on the right — Overview dashboard, a domain workbook, or the revision notebook. */
+/* Layout: one calm column (max ~980px) under a light top bar with three tabs: Overview, Domains, My notes. Serif headings, sans body, one navy accent, soft status colours. */
 :root{
-  --bg:#f2f4f7; --surface:#ffffff; --sunk:#e9edf2; --line:#d8dee6; --fg:#0e1a2b; --muted:#566377;
-  --band:#0e1a2b; --band-2:#16263b; --band-fg:#eef2f7; --band-muted:#9fb0c4;
-  --accent:#2f56d6; --accent-soft:#e3e9fb;
-  --todo:#8995a6; --doing:#b36b00; --doing-soft:#fbeed8; --done:#107a55; --done-soft:#dcf1e7; --flag:#b4261a; --flag-soft:#fbe4e1;
-  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif; --f-body:"Public Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --bg:#f6f7f9; --surface:#ffffff; --soft:#f0f2f5; --line:#e2e6eb; --ink:#16202c; --muted:#617083; --faint:#8a96a5;
+  --accent:#1f3a5f; --accent-ink:#ffffff; --accent-soft:#e8eef6; --link:#24507f;
+  --todo:#a3adb9; --todo-soft:#eef1f4; --doing:#a8690f; --doing-soft:#fbf1e1; --done:#2b7a57; --done-soft:#e5f3ec; --flag:#b04a4a; --flag-soft:#f8e9e9;
+  --f-head:"Source Serif 4",Georgia,"Times New Roman",serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:12px; --shadow:0 1px 2px rgba(22,32,44,.04),0 2px 8px rgba(22,32,44,.04);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0b121b; --surface:#111b27; --sunk:#172331; --line:#233245; --fg:#e5ebf2; --muted:#93a2b6;
-  --band:#060c14; --band-2:#0f1a28; --band-fg:#eef2f7; --band-muted:#8fa1b6;
-  --accent:#86a5ff; --accent-soft:#1b2a4d;
-  --todo:#7d8a9b; --doing:#e8a540; --doing-soft:#3a2a10; --done:#43c38f; --done-soft:#11322a; --flag:#f27a6e; --flag-soft:#3b1a18; color-scheme:dark}}
+  --bg:#0f141a; --surface:#161d26; --soft:#1c2530; --line:#28323f; --ink:#e7ecf1; --muted:#a0abb9; --faint:#7b8796;
+  --accent:#a9c2e6; --accent-ink:#0f141a; --accent-soft:#1f2c3d; --link:#a9c2e6;
+  --todo:#6f7b89; --todo-soft:#222b36; --doing:#e2a84f; --doing-soft:#33281a; --done:#5cc394; --done-soft:#173027; --flag:#ea8a8a; --flag-soft:#3a2224;
+  --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0b121b; --surface:#111b27; --sunk:#172331; --line:#233245; --fg:#e5ebf2; --muted:#93a2b6;
-  --band:#060c14; --band-2:#0f1a28; --band-fg:#eef2f7; --band-muted:#8fa1b6;
-  --accent:#86a5ff; --accent-soft:#1b2a4d;
-  --todo:#7d8a9b; --doing:#e8a540; --doing-soft:#3a2a10; --done:#43c38f; --done-soft:#11322a; --flag:#f27a6e; --flag-soft:#3b1a18; color-scheme:dark}
+  --bg:#0f141a; --surface:#161d26; --soft:#1c2530; --line:#28323f; --ink:#e7ecf1; --muted:#a0abb9; --faint:#7b8796;
+  --accent:#a9c2e6; --accent-ink:#0f141a; --accent-soft:#1f2c3d; --link:#a9c2e6;
+  --todo:#6f7b89; --todo-soft:#222b36; --doing:#e2a84f; --doing-soft:#33281a; --done:#5cc394; --done-soft:#173027; --flag:#ea8a8a; --flag-soft:#3a2224;
+  --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
-a{color:var(--accent)}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.eyebrow{font:600 .72rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--link)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0;color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* band */
-.band{background:var(--band);color:var(--band-fg);position:sticky;top:env(safe-area-inset-top,0px);z-index:6}
-.band-in{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-.mark .seal{font:800 .78rem var(--f-display);font-stretch:80%;letter-spacing:.06em;border:1.5px solid var(--band-fg);padding:5px 6px 4px;line-height:1}
-.mark .nm{font:700 1.08rem var(--f-display);font-stretch:85%;letter-spacing:.01em}
-.band .sp{flex:1}
-.sync{font-size:.78rem;color:var(--band-muted);display:flex;align-items:center;gap:7px}
-.sync i{width:7px;height:7px;border-radius:50%;background:var(--band-muted);display:inline-block}
-.sync[data-k="live"] i{background:#43c38f}
-.sync[data-k="local"] i{background:#e8a540}
-.jump{display:none;flex-basis:100%}
-.jump select{width:100%;font:500 .9rem var(--f-body);padding:8px 10px;border-radius:6px;border:1px solid var(--band-2);background:var(--band-2);color:var(--band-fg)}
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{font:600 1.15rem var(--f-head);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400}
+.tabs{display:flex;gap:4px;height:100%}
+.tabs a{display:flex;align-items:center;padding:0 12px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.sync{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted)}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--todo)}
+.sync[data-k="live"] i{background:var(--done)}
+.sync[data-k="local"] i{background:var(--doing)}
+.acct{border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:999px;font-weight:500;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.acct:hover{border-color:var(--ink)}
 
-/* shell */
-.shell{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:272px minmax(0,1fr);gap:32px;padding-block:28px 40px}
-.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;max-height:calc(100vh - 96px);overflow:auto;display:grid;gap:14px;padding-right:2px}
-.rail input{width:100%;font:inherit;font-size:.88rem;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
-.rail nav{display:grid;gap:1px}
-.rail .grp{margin:10px 0 4px;padding-left:10px}
-.ri{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--fg);font-size:.86rem;line-height:1.3;border-left:3px solid transparent}
-.ri:hover{background:var(--sunk)}
-.ri[aria-current="page"]{background:var(--surface);border-left-color:var(--accent);box-shadow:0 1px 0 var(--line)}
-.ri .n{font:600 .74rem var(--f-mono);color:var(--muted)}
-.ri .c{font:500 .72rem var(--f-mono);color:var(--muted)}
-.ri .c.full{color:var(--done)}
-.ri .m{grid-column:2/4;height:3px;background:var(--sunk);display:flex;border-radius:2px;overflow:hidden}
-.ri .m i{height:100%}
-main{min-width:0;display:grid;gap:28px;align-content:start}
-footer{max-width:1320px;margin:0 auto;padding-block:20px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
-footer p{margin:0;max-width:90ch}
+main{padding-block:44px 56px;display:grid;gap:40px;align-content:start;min-height:60vh}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--faint);font-size:.8rem}
+footer p{margin:0;max-width:80ch}
 
-/* generic */
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
-.ph h3{font-size:1rem;font-weight:700;font-stretch:90%;letter-spacing:.01em}
-.ph .aside{font-size:.8rem;color:var(--muted)}
-.pb{padding:16px 18px}
-.bar{display:flex;height:8px;background:var(--sunk);border-radius:2px;overflow:hidden}
-.bar i{height:100%;transition:width .3s}
-.lnk{background:none;border:0;padding:0;color:var(--accent);font-weight:500;font-size:.85rem;cursor:pointer;text-decoration:none}
+/* shared bits */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:500;font-size:.9rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{opacity:.92}
+.btn[disabled]{opacity:.6;cursor:progress}
+.lnk{background:none;border:0;padding:0;color:var(--link);font-weight:500;font-size:.88rem;cursor:pointer;text-decoration:none}
 .lnk:hover{text-decoration:underline}
-.btn{font:600 .82rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:6px;cursor:pointer}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.bar{height:6px;border-radius:99px;background:var(--soft);display:flex;overflow:hidden}
+.bar i{height:100%;transition:width .3s}
+.label{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h h2{font-size:1.35rem}
+.empty{padding:28px 24px;color:var(--muted);text-align:center;font-size:.92rem}
+
+/* page header */
+.dhead{display:grid;gap:10px}
+.dhead h1{font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.15}
+.dhead p{margin:0;color:var(--muted);max-width:64ch;font-size:1.02rem}
+.crumbs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
 
 /* overview */
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
-.hero-l{display:grid;gap:16px;align-content:start;padding-top:4px}
-.hero-l h1{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;font-stretch:78%;line-height:1.02;letter-spacing:-.005em;text-transform:uppercase}
-.hero-l p{margin:0;color:var(--muted);max-width:62ch}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-.facts div{padding:12px 14px;border-left:1px solid var(--line);display:grid;gap:2px;align-content:start}
-.facts div:first-child{border-left:0}
-.facts b{font:700 1.35rem var(--f-display);font-stretch:85%}
-.facts span{font-size:.78rem;color:var(--muted);line-height:1.35}
-.ready .pb{display:grid;gap:14px}
-.score{display:flex;align-items:flex-end;gap:12px}
-.score b{font:800 3.4rem/0.9 var(--f-display);font-stretch:80%}
-.score span{font-size:.82rem;color:var(--muted);padding-bottom:4px;max-width:24ch}
-.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:.84rem}
-.legend div{display:flex;align-items:center;gap:8px}
-.legend b{font:600 .95rem var(--f-mono);margin-left:auto}
-.sq{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
-.sub{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;gap:8px}
-.grid-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.sech{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.dc.st0{background:var(--band);color:var(--band-fg);border-color:var(--band)}
-.dc.st0 .num,.dc.st0 .wk,.dc.st0 .meta{color:var(--band-muted)}
-.dc.st0 .bar{background:var(--band-2)}
-.dc{display:grid;gap:8px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);align-content:start}
-.dc:hover{border-color:var(--accent)}
-.dc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.dc .num{font:600 .8rem var(--f-mono);color:var(--accent)}
-.dc .wk{font:600 .68rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.dc h3{font-size:1rem;font-weight:700;font-stretch:88%;line-height:1.2;min-height:2.4em}
-.dc .meta{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted)}
-.dc .meta .f{color:var(--flag)}
-.plan{display:grid}
-.wkrow{display:grid;grid-template-columns:76px minmax(0,1fr) 120px;gap:14px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
-.wkrow:first-child{border-top:0}
-.wkrow .w{font:800 .9rem var(--f-display);font-stretch:80%;letter-spacing:.06em;text-transform:uppercase}
-.wkrow .w small{display:block;font:500 .7rem var(--f-mono);color:var(--muted);letter-spacing:0}
-.wkrow p{margin:0 0 4px;font-size:.88rem}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{font:600 .72rem var(--f-mono);padding:2px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);text-decoration:none;border:0;cursor:pointer}
-.wkrow .pct{display:grid;gap:4px;font:500 .75rem var(--f-mono);color:var(--muted);text-align:right}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.qlist{display:grid}
-.qi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 18px;border-top:1px solid var(--line);align-items:center}
-.qi:first-child{border-top:0}
-.qi a.t{color:var(--fg);text-decoration:none;font-weight:500;font-size:.9rem;overflow-wrap:anywhere}
-.qi a.t:hover{color:var(--accent);text-decoration:underline}
-.qi .d{font:500 .72rem var(--f-mono);color:var(--muted)}
-.none{padding:16px 18px;color:var(--muted);font-size:.88rem}
+.hello{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.next{padding:24px;display:grid;gap:14px;align-content:start}
+.next h2{font-size:1.5rem;line-height:1.25}
+.next .meta{color:var(--muted);font-size:.9rem}
+.next .row2{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.resume{border-top:1px solid var(--line);padding-top:12px;font-size:.88rem;color:var(--muted)}
+.resume a{color:var(--ink);font-weight:500}
+.prog{padding:24px;display:grid;gap:14px;align-content:start}
+.big{font:600 2.8rem/1 var(--f-head);font-variant-numeric:tabular-nums}
+.big small{font:400 .9rem var(--f-body);color:var(--muted);margin-left:8px}
+.legend{display:grid;gap:6px;font-size:.88rem}
+.legend div{display:flex;align-items:center;gap:10px}
+.legend b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--muted);font-size:.9rem}
+.facts b{color:var(--ink);font-weight:600}
+.plan{overflow:hidden}
+.wk{display:grid;grid-template-columns:90px minmax(0,1fr) 120px;gap:16px;align-items:center;padding:16px 22px;border-top:1px solid var(--line)}
+.wk:first-child{border-top:0}
+.wk .w{font-weight:600}
+.wk .w small{display:block;font-weight:400;color:var(--faint);font-size:.78rem}
+.wk .d{display:flex;flex-wrap:wrap;gap:4px 14px}
+.wk .d a{color:var(--ink);text-decoration:none;font-size:.93rem;border-bottom:1px solid var(--line)}
+.wk .d a:hover{border-color:var(--ink)}
+.wk .d span{font-size:.93rem;color:var(--muted)}
+.wk .p{display:grid;gap:5px;font-size:.78rem;color:var(--muted);text-align:right}
+.wk.now{background:var(--accent-soft)}
 
-/* domain */
-.dhead{display:grid;gap:10px;border-bottom:3px solid var(--fg);padding-bottom:16px}
-.dhead .crumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.dhead .big{font:800 3.2rem/0.85 var(--f-display);font-stretch:75%;color:var(--accent)}
-.dhead h1{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;font-stretch:80%;line-height:1.05;text-transform:uppercase}
-.dhead p{margin:0;color:var(--muted);max-width:70ch}
-.dstats{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.84rem;color:var(--muted);align-items:center}
-.dstats b{font:600 .95rem var(--f-mono);color:var(--fg)}
-.dstats .bar{flex:1 1 200px;max-width:320px}
-.kit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
-.cl{list-style:none;margin:0;padding:6px 0}
-.cl li{border-top:1px solid var(--line)}
-.cl li:first-child{border-top:0}
-.cl label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:8px 18px;cursor:pointer;font-size:.88rem;line-height:1.4}
-.cl input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--done)}
-.cl input:checked+span{color:var(--muted)}
-.scen{border-left:4px solid var(--accent)}
-.scen .pb{font-size:.9rem;display:grid;gap:10px}
-.scen .pb p{margin:0}
-.infos .pb{display:grid;gap:10px;font-size:.88rem}
-.infos .pb p{margin:0}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
-.seg button{font:600 .78rem var(--f-body);border:0;border-right:1px solid var(--line);background:none;color:var(--muted);padding:6px 11px;cursor:pointer}
-.seg button:last-child{border-right:0}
-.seg button[aria-pressed="true"]{background:var(--fg);color:var(--surface)}
-.seg button .k{font-family:var(--f-mono);font-weight:500;opacity:.75;margin-left:4px}
+/* domains list */
+.search{position:relative}
+.search input{width:100%;padding:12px 16px 12px 42px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.95rem}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.dl{overflow:hidden}
+.di{display:grid;grid-template-columns:36px minmax(0,1fr) 150px 20px;gap:16px;align-items:center;padding:16px 22px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.di:first-child{border-top:0}
+.di:hover{background:var(--soft)}
+.di .n{font:600 .95rem var(--f-head);color:var(--faint);font-variant-numeric:tabular-nums}
+.di .t{font-weight:500;line-height:1.35}
+.di .t small{display:block;color:var(--faint);font-weight:400;font-size:.8rem}
+.di .p{display:grid;gap:5px;font-size:.78rem;color:var(--muted);text-align:right}
+.di .chev{color:var(--faint)}
 
-.rl{display:grid}
-.row{display:grid;gap:10px;padding:14px 18px;border-top:1px solid var(--line);position:relative}
-.row:first-child{border-top:0}
-.row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--todo);border-radius:0 2px 2px 0}
-.row[data-s="doing"]::before{background:var(--doing)}
-.row[data-s="done"]::before{background:var(--done)}
-.rh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start}
-.rt{display:grid;gap:4px;min-width:0}
-.rt a{font-weight:600;color:var(--fg);text-decoration:none;overflow-wrap:anywhere;line-height:1.35}
-.rt a:hover{color:var(--accent);text-decoration:underline}
-.rt a .x{font-weight:400;color:var(--muted);font-size:.8em;margin-left:3px}
-.rmeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.84rem;color:var(--muted);align-items:baseline}
-.src{font:600 .66rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:1px 6px;border-radius:3px;white-space:nowrap}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.st{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.st button{font:600 .74rem var(--f-body);border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--muted);padding:5px 9px;cursor:pointer;white-space:nowrap}
-.st button:last-child{border-right:0}
-.st button[aria-pressed="true"][data-v="todo"]{background:var(--sunk);color:var(--fg)}
-.st button[aria-pressed="true"][data-v="doing"]{background:var(--doing-soft);color:var(--doing)}
-.st button[aria-pressed="true"][data-v="done"]{background:var(--done-soft);color:var(--done)}
-.flagb{font:600 .74rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:5px 9px;border-radius:6px;cursor:pointer;white-space:nowrap}
-.flagb[aria-pressed="true"]{background:var(--flag-soft);color:var(--flag);border-color:var(--flag)}
-.nrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.npv{flex-basis:100%;font-size:.86rem;background:var(--sunk);border-radius:6px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
-textarea{width:100%;min-height:96px;font:inherit;font-size:.88rem;line-height:1.5;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);resize:vertical}
-.saved,.when{font:500 .72rem var(--f-mono);color:var(--muted)}
-.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.pn a{display:grid;gap:2px;text-decoration:none;color:var(--fg);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:0;flex:1 1 220px}
-.pn a:hover{border-color:var(--accent)}
-.pn a.r{text-align:right}
-.pn b{font:700 .95rem var(--f-display);font-stretch:88%}
-.nb h4{margin:0;padding:12px 18px;font:700 .82rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;background:var(--sunk);border-top:1px solid var(--line)}
-.nb h4:first-child{border-top:0;border-radius:8px 8px 0 0}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:6px;font-size:.85rem;z-index:20}
+/* domain page */
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pick{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 34px 7px 14px;font-size:.86rem;max-width:100%;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.dprog{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.dprog .bar{flex:0 1 240px}
+.ptabs{display:flex;gap:6px;border-bottom:1px solid var(--line);overflow-x:auto}
+.ptabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 4px;margin-right:18px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.ptabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.ptabs .c{color:var(--faint);font-weight:400;margin-left:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.82rem;color:var(--muted);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.list{overflow:hidden}
+.it{display:grid;gap:8px;padding:16px 22px;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.ih{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:start}
+.it .t{font-weight:500;color:var(--ink);text-decoration:none;line-height:1.4;overflow-wrap:anywhere}
+.it .t:hover{color:var(--link);text-decoration:underline}
+.it .t svg{vertical-align:-1px;margin-left:4px;color:var(--faint)}
+.it .why{font-size:.87rem;color:var(--muted);margin-top:2px}
+.it .why b{font-weight:500;color:var(--faint)}
+.it[data-s="done"] .t{color:var(--muted)}
+.ctl{display:flex;align-items:center;gap:6px}
+.status{appearance:none;border:1px solid transparent;border-radius:999px;padding:5px 30px 5px 12px;font-size:.82rem;font-weight:500;cursor:pointer;background-color:var(--todo-soft);color:var(--muted);
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.status[data-s="doing"]{background-color:var(--doing-soft);color:var(--doing)}
+.status[data-s="done"]{background-color:var(--done-soft);color:var(--done)}
+.status option{color:var(--ink);background:var(--surface)}
+.flag{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--faint);cursor:pointer}
+.flag:hover{background:var(--soft);color:var(--ink)}
+.flag[aria-pressed="true"]{color:var(--flag)}
+.flag[aria-pressed="true"] svg path{fill:currentColor}
+.nrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.85rem}
+.note{flex-basis:100%;background:var(--soft);border-radius:8px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.55}
+textarea{width:100%;min-height:100px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);resize:vertical;font-size:.92rem;line-height:1.55}
+.saved{font-size:.78rem;color:var(--faint)}
+.concepts{list-style:none;margin:0;padding:4px 0}
+.concepts li{border-top:1px solid var(--line)}
+.concepts li:first-child{border-top:0}
+.concepts label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:12px 22px;cursor:pointer;line-height:1.45}
+.concepts input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--done)}
+.concepts input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
+.focus{padding:22px 24px;display:grid;gap:12px;font-size:1rem;line-height:1.65}
+.focus p{margin:0}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pn a{padding:16px 18px;text-decoration:none;color:var(--ink);display:grid;gap:2px}
+.pn a:hover{border-color:var(--ink)}
+.pn a.r{text-align:right;grid-column:2}
+.pn small{color:var(--faint);font-size:.8rem}
+.pn b{font-weight:500}
+.grp{padding:12px 22px;font-size:.8rem;font-weight:600;color:var(--muted);background:var(--soft);border-top:1px solid var(--line)}
+.grp:first-child{border-top:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
-.acct{font:600 .8rem var(--f-body);background:none;border:1px solid var(--band-muted);color:var(--band-fg);padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
-.acct:hover{border-color:var(--band-fg)}
-.acct.on{border-color:transparent;background:var(--band-2)}
-.auth{max-width:460px}
-.auth .pb{display:grid;gap:14px}
+/* sign in */
+.auth{max-width:440px}
+.auth .pb{padding:26px;display:grid;gap:16px}
 .auth p{margin:0}
-.auth .muted{font-size:.82rem;color:var(--muted)}
+.auth .muted{font-size:.84rem}
 .af{display:grid;gap:8px}
-.af .seg{margin-bottom:6px;justify-self:start}
-.af label{font-weight:600;font-size:.84rem;margin-top:4px}
-.af input{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%}
+.af .seg{display:inline-flex;justify-self:start;background:var(--soft);border-radius:999px;padding:3px;margin-bottom:6px}
+.af .seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--muted);cursor:pointer}
+.af .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.af label{font-weight:500;font-size:.86rem;margin-top:4px}
+.af input{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);width:100%}
 .af .lnk{justify-self:start}
-.wide{width:100%;padding:10px 12px;font-size:.9rem}
-.btn[disabled]{opacity:.6;cursor:progress}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:10px}
-.gbtn .g{font:800 1rem var(--f-display);color:var(--accent)}
-.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem}
+.wide{width:100%}
+.gbtn .g{font:700 1rem var(--f-head);color:var(--link)}
+.or{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:.8rem}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.err{color:var(--flag);background:var(--flag-soft);padding:8px 10px;border-radius:6px;font-size:.85rem}
-.nudge{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--accent-soft);border-radius:8px;font-size:.9rem}
-@media (max-width:1000px){
-  .grid-d{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero,.kit,.two{grid-template-columns:minmax(0,1fr)}
+.err{color:var(--flag);background:var(--flag-soft);padding:9px 12px;border-radius:8px;font-size:.86rem}
+.nudge{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--accent-soft);border-radius:var(--r);font-size:.92rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.none{padding:24px;color:var(--muted)}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.88rem;z-index:20;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+
+@media (max-width:820px){
+  .hello{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:860px){
-  .shell{grid-template-columns:minmax(0,1fr);padding-block:20px 32px}
-  .rail{display:none}
-  .jump{display:block}
-  .band{position:static}
-}
-@media (max-width:560px){
+@media (max-width:640px){
+  .top .wrap{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:10px}
+  .brand{order:1}
+  .right{order:2}
+  .tabs{order:3;flex-basis:100%;height:44px;justify-content:space-between}
+  .tabs a{flex:1;justify-content:center;padding:0 4px}
   #syncT{display:none}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts div:nth-child(3){border-left:0}
-  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
-  .rh{grid-template-columns:minmax(0,1fr)}
-  .ctl{justify-content:flex-start}
-  .wkrow{grid-template-columns:60px minmax(0,1fr)}
-  .wkrow .pct{grid-column:2;text-align:left}
-  .legend{grid-template-columns:minmax(0,1fr)}
-  .grid-d{grid-template-columns:minmax(0,1fr)}
-  .dc h3{min-height:0}
+  main{padding-block:28px 40px;gap:32px}
+  .wk{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 18px}
+  .wk .p{text-align:left}
+  .di{grid-template-columns:28px minmax(0,1fr) 16px;padding:14px 16px}
+  .di .p{grid-column:2;grid-row:2;text-align:left}
+  .di .chev{grid-column:3;grid-row:1/3}
+  .it{padding:16px 18px}
+  .ih{grid-template-columns:minmax(0,1fr)}
+  .concepts label{padding:12px 18px}
+  .ptabs button{margin-right:12px}
+  .pn{grid-template-columns:minmax(0,1fr)}
+  .pn a.r{grid-column:1}
 }
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -255,24 +242,22 @@ textarea{width:100%;min-height:96px;font:inherit;font-size:.88rem;line-height:1.
 <body>
 
 
-<header class="band">
-  <div class="band-in gut">
-    <a class="mark" href="#overview"><span class="seal">CMA</span><span class="nm">Prep Hub</span></a>
-    <span class="sp"></span>
-    <span class="sync" id="sync" data-k="wait"><i></i><span id="syncT">Loading your progress…</span></span>
-    <button class="acct" id="acct" type="button" hidden>Sign in</button>
-    <label class="jump" for="jump"><select id="jump" aria-label="Go to section"></select></label>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#overview">CMA <span>Prep Hub</span></a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#overview" data-t="overview">Overview</a>
+      <a href="#domains" data-t="domains">Domains</a>
+      <a href="#notes" data-t="notes">My notes</a>
+    </nav>
+    <div class="right">
+      <span class="sync" id="sync" data-k="wait" title="Where your progress is saved"><i></i><span id="syncT">Loading…</span></span>
+      <button class="acct" id="acct" type="button" hidden>Sign in</button>
+    </div>
   </div>
 </header>
-
-<div class="shell gut">
-  <aside class="rail">
-    <input type="search" id="q" placeholder="Search readings and notes" aria-label="Search readings and notes">
-    <nav id="nav" aria-label="Syllabus"></nav>
-  </aside>
-  <main id="main"></main>
-</div>
-<footer class="gut"><p>Independent study guide built from a personal CMA reading list. Progress and notes stay in your browser unless you sign in, in which case they are saved privately to your account. It is not affiliated with or endorsed by Anaplan. Every reading links to Anaplan's public Community, Anapedia, Planual or Academy pages; Academy links need an Academy login. Links were checked on 26 Nov 2026. Workflow, ADO and Polaris change every release, so check Anapedia release notes before your exam.</p></footer>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap"><p>An independent study guide for the Certified Master Anaplanner exam. Not affiliated with or endorsed by Anaplan; every reading links to Anaplan’s public Community, Anapedia, Planual or Academy pages (Academy needs a login). Links checked 26 Nov 2026. Workflow, ADO and Polaris change every release, so check the Anapedia release notes before your exam.</p></div></footer>
 <div class="toast" id="toast" hidden></div>
 
 <script src="firebase-config.js"></script>
@@ -316,153 +301,174 @@ function conceptTally(list){let d=0,n=0;list.forEach(s=>s.cl.forEach((_,i)=>{n++
 const readiness=c=>c.n?Math.round((c.done+c.doing*0.5)/c.n*100):0;
 function barNode(c){return el('div',{class:'bar','aria-hidden':'true'},el('i',{style:'width:'+(c.done/c.n*100)+'%;background:var(--done)'}),el('i',{style:'width:'+(c.doing/c.n*100)+'%;background:var(--doing)'}))}
 
-// ---- nav ----
-function buildNav(){
-  const nav=$('#nav'),j=$('#jump');nav.replaceChildren();j.replaceChildren();
-  const item=(key,n,label,c)=>el('a',{class:'ri',href:'#'+key,'data-k':key},el('span',{class:'n',text:n}),el('span',{text:label}),c?el('span',{class:'c'+(c.done===c.n?' full':''),text:c.done+'/'+c.n}):el('span'),c?barNode(c):null);
-  nav.append(item('overview','◆','Overview'));
-  const s0=tally(linksOf(0));nav.append(item('start','00','Start here: official resources',s0));
-  nav.append(el('div',{class:'eyebrow grp',text:'Exam domains'}));
-  DOMS.forEach(s=>{const c=tally(linksOf(SECS.indexOf(s)));const a=item(s.key,s.code,s.title,c);a.querySelector('.bar').className='bar m';nav.append(a)});
-  nav.querySelector('[data-k="start"] .bar').className='bar m';
-  nav.append(el('div',{class:'eyebrow grp',text:'Revision'}));
-  const all=tally(ALL);nav.append(item('notes','✎','Notebook and revision list',null));
-  nav.lastChild.lastChild.replaceWith(el('span',{class:'c',text:String(all.notes+all.flag)}));
-  j.append(el('option',{value:'overview',text:'Overview'}),el('option',{value:'start',text:'00 · Start here'}),...DOMS.map(s=>el('option',{value:s.key,text:s.code+' · '+s.title})),el('option',{value:'notes',text:'Notebook and revision list'}),el('option',{value:'signin',text:'Your account'}));
-  markNav();
-}
-function markNav(){const k=route();document.querySelectorAll('.ri').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k)||a.setAttribute('aria-current','page'));document.querySelectorAll('.ri').forEach(a=>{if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('#jump').value=k}
+// ---- icons (static markup) ----
+const ICON={
+  ext:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  flag:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>',
+  search:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+};
+function ic(name){const s=document.createElement('span');s.style.display='contents';s.innerHTML=ICON[name];return s}
+let dtab='read';
+const nameOf=s=>s.num?s.title:'Official exam resources';
 
 // ---- routing ----
-function route(){const h=location.hash.slice(1);if(h==='start'||h==='notes'||h==='overview'||h==='signin')return h;if(/^d\d{1,2}$/.test(h)&&SECS.some(s=>s.key===h))return h;return'overview'}
+function route(){const h=location.hash.slice(1);if(['overview','domains','notes','signin','start'].includes(h))return h;if(/^d\d{1,2}$/.test(h)&&SECS.some(s=>s.key===h))return h;return'overview'}
+function tabOf(k){return k==='start'||/^d\d/.test(k)?'domains':k}
 function render(){
   if(document.activeElement&&document.activeElement.tagName==='TEXTAREA'){dirty=true;return}
   dirty=false;
-  const m=$('#main');m.replaceChildren();
-  if(q)m.append(...searchView());
-  else{const k=route();if(k==='signin')m.append(...signinView());else if(k==='overview')m.append(...overview());else if(k==='notes')m.append(...notebook());else m.append(...domain(SECS.findIndex(s=>s.key===k)))}
-  buildNav();
+  const k=route(),m=$('#main');
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===tabOf(k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  let nodes;
+  if(k==='signin')nodes=signinView();else if(k==='overview')nodes=overview();else if(k==='domains')nodes=domainsView();else if(k==='notes')nodes=notebook();else nodes=domain(SECS.findIndex(s=>s.key===k));
+  m.replaceChildren(...nodes.filter(Boolean));
 }
 function go(k){if(location.hash.slice(1)===k)render();else location.hash=k;window.scrollTo(0,0)}
 
+// ---- helpers ----
+function progBar(c){return el('div',{class:'bar','aria-hidden':'true'},el('i',{style:'width:'+(c.n?c.done/c.n*100:0)+'%;background:var(--done)'}),el('i',{style:'width:'+(c.n?c.doing/c.n*100:0)+'%;background:var(--doing)'}))}
+function nextDomain(){
+  for(const w of WEEKS)for(const d of w.doms){const s=SECS.find(x=>x.num===d),c=tally(linksOf(SECS.indexOf(s)));if(c.done<c.n)return{s,w,c}}
+  return null;
+}
+
 // ---- overview ----
 function overview(){
-  const all=tally(ALL),cc=conceptTally(DOMS),r=readiness(all);
-  const facts=el('div',{class:'facts'},
-    el('div',null,el('b',{text:'60'}),el('span',{text:'multiple-choice questions'})),
-    el('div',null,el('b',{text:'14'}),el('span',{text:'domains in the official study guide'})),
-    el('div',null,el('b',{text:'Scenario'}),el('span',{text:'pick the best answer for an enterprise or CoE situation'})),
-    el('div',null,el('b',{text:'SA+'}),el('span',{text:'Professional or Certified Solution Architects only'})));
-  const hero=el('section',{class:'hero'},
-    el('div',{class:'hero-l'},el('span',{class:'eyebrow',text:'Certified Master Anaplanner · exam preparation'}),el('h1',{text:'Study the 14 CMA domains from Anaplan’s own sources'}),el('p',{text:START.intro[0]||''}),facts),
-    el('div',{class:'panel ready'},el('div',{class:'ph'},el('h3',{text:'Exam readiness'}),el('span',{class:'aside',text:all.n+' readings · '+cc.n+' concepts'})),
-      el('div',{class:'pb'},
-        el('div',{class:'score'},el('b',{class:'mono',text:r+'%'}),el('span',{text:'Readiness score. Mastered readings count in full, readings you are studying count half.'})),
-        barNode(all),
-        el('div',{class:'legend'},
-          ...[['done','Mastered'],['doing','Studying'],['todo','Not started']].map(([k,l])=>el('div',null,el('i',{class:'sq',style:'background:var(--'+k+')'}),l,el('b',{text:String(all[k])}))),
-          el('div',null,el('i',{class:'sq',style:'background:var(--flag)'}),'Flagged to revisit',el('b',{text:String(all.flag)}))),
-        el('div',{class:'sub'},el('span',null,'Concepts you can explain cold'),el('b',{class:'mono',text:cc.d+' / '+cc.n})))));
-  const s0c=tally(linksOf(0));
-  const grid=el('div',{class:'grid-d'},el('a',{class:'dc st0',href:'#start'},el('div',{class:'top'},el('span',{class:'num',text:'Start here'}),el('span',{class:'wk',text:'Week 1'})),el('h3',{text:'Official exam resources'}),barNode(s0c),el('div',{class:'meta'},el('span',{class:'mono',text:s0c.done+'/'+s0c.n+' mastered'}),el('span',{text:'Practice exam, study guide'}))),DOMS.map(s=>{const c=tally(linksOf(SECS.indexOf(s)));const ct=conceptTally([s]);
-    return el('a',{class:'dc',href:'#'+s.key},el('div',{class:'top'},el('span',{class:'num',text:'Domain '+s.code}),weekOf[s.num]?el('span',{class:'wk',text:'Week '+weekOf[s.num]}):null),el('h3',{text:s.title}),barNode(c),
-      el('div',{class:'meta'},el('span',{class:'mono',text:c.done+'/'+c.n+' mastered'}),c.flag?el('span',{class:'f mono',text:c.flag+' flagged'}):el('span',{class:'mono',text:ct.d+'/'+ct.n+' concepts'})))}));
-  const plan=el('div',{class:'panel'},el('div',{class:'ph'},el('h3',{text:'6-week study plan'}),el('span',{class:'aside',text:'About 8–10 hours a week'})),
-    el('div',{class:'plan'},WEEKS.map(w=>{const list=ALL.filter(x=>w.doms.includes(x.s.num));const c=tally(list);
-      return el('div',{class:'wkrow'},el('div',{class:'w',text:'Week '+w.n},el('small',{text:w.doms.length?w.doms.length+' domain'+(w.doms.length>1?'s':''):'Review'})),
-        el('div',null,el('p',{text:w.text}),el('div',{class:'chips'},w.doms.map(d=>{const s=SECS.find(x=>x.num===d);return el('a',{class:'chip',href:'#'+s.key,title:s.title,text:s.code+' '+short(s.title)})}))),
-        c.n?el('div',{class:'pct'},el('span',{text:Math.round(c.done/c.n*100)+'% mastered'}),barNode(c)):el('div',{class:'pct'},el('a',{class:'lnk',href:'#start',text:'Practice exam'})))}))) ;
-  const studying=ALL.filter(x=>get(x.l.id).s==='doing').sort((a,b)=>(get(b.l.id).at||0)-(get(a.l.id).at||0)).slice(0,6);
-  const flagged=ALL.filter(x=>get(x.l.id).f).slice(0,6);
-  const qpanel=(title,aside,list,empty)=>el('div',{class:'panel'},el('div',{class:'ph'},el('h3',{text:title}),aside),list.length?el('div',{class:'qlist'},list.map(x=>el('div',{class:'qi'},el('a',{class:'t',href:safe(x.l.u),target:'_blank',rel:'noopener',text:x.l.t}),el('a',{class:'chip',href:'#'+x.s.key,text:x.s.code}),el('span',{class:'d',text:x.s.title})))):el('p',{class:'none',text:empty}));
-  const nudge=(fb&&!fuser)?el('div',{class:'nudge'},el('span',{text:'Your progress is saved only in this browser. Sign in to keep it on every device.'}),el('a',{class:'btn primary',href:'#signin',text:'Sign in or create account'})):null;
-  return [nudge,hero,
-    el('section',{style:'display:grid;gap:12px'},el('div',{class:'sech'},el('h2',{style:'font-size:1.25rem;font-weight:800;font-stretch:82%;text-transform:uppercase',text:'Domains'}),el('span',{class:'aside',style:'font-size:.82rem;color:var(--muted)',text:'Domain order follows the official study guide. The week tag shows when the plan covers it.'})),grid),
-    plan,
-    el('div',{class:'two'},
-      qpanel('Continue studying',el('span',{class:'aside',text:'Most recent first'}),studying,'Readings you mark as Studying appear here.'),
-      qpanel('Flagged to revisit',el('a',{class:'lnk',href:'#notes',text:'Open notebook'}),flagged,'Flag a reading to revisit it before the exam.'))];
+  const all=tally(ALL),cc=conceptTally(DOMS),pct=Math.round(all.done/all.n*100);
+  const nd=nextDomain(),startC=tally(linksOf(0));
+  const studying=ALL.filter(x=>get(x.l.id).s==='doing').sort((a,b)=>(get(b.l.id).at||0)-(get(a.l.id).at||0))[0];
+  const firstVisit=!all.done&&!all.doing&&!cc.d;
+  const nextCard=el('section',{class:'card next'},
+    el('span',{class:'label',text:firstVisit?'Start here':'Up next'}),
+    firstVisit
+      ?[el('h2',{text:'Take the practice exam, then begin with ALM'}),el('p',{class:'meta',style:'margin:0',text:'A cold attempt at the official practice exam shows which domains need the most work. The 6-week plan below then takes you through all 14.'}),
+        el('div',{class:'row2'},el('a',{class:'btn primary',href:'#start',text:'Open exam resources'}),el('a',{class:'lnk',href:'#d1',text:'Go to ALM'}))]
+      :nd?[el('h2',{text:nd.s.title}),el('p',{class:'meta',style:'margin:0',text:'Week '+nd.w.n+' of the plan · '+nd.c.done+' of '+nd.c.n+' readings mastered'}),progBar(nd.c),
+        el('div',{class:'row2'},el('a',{class:'btn primary',href:'#'+nd.s.key,text:'Continue'}))]
+      :[el('h2',{text:'Every domain mastered'}),el('p',{class:'meta',style:'margin:0',text:'Retake the practice exam and go through your flagged readings.'}),el('div',{class:'row2'},el('a',{class:'btn primary',href:'#notes',text:'Review my notes'}))],
+    studying?el('div',{class:'resume'},'Pick up where you left off: ',el('a',{href:safe(studying.l.u),target:'_blank',rel:'noopener',text:studying.l.t})):null);
+  const prog=el('section',{class:'card prog'},
+    el('span',{class:'label',text:'Your progress'}),
+    el('div',{class:'big'},pct+'%',el('small',{text:'of readings mastered'})),
+    progBar(all),
+    el('div',{class:'legend'},
+      el('div',null,el('i',{class:'dot',style:'background:var(--done)'}),'Mastered',el('b',{text:all.done+' / '+all.n})),
+      el('div',null,el('i',{class:'dot',style:'background:var(--doing)'}),'Studying',el('b',{text:String(all.doing)})),
+      el('div',null,el('i',{class:'dot',style:'background:var(--todo)'}),'Concepts you can explain',el('b',{text:cc.d+' / '+cc.n}))));
+  const nudge=(fb&&!fuser)?el('div',{class:'nudge'},el('span',{text:'Your progress is saved only in this browser. Sign in to keep it on every device.'}),el('a',{class:'btn primary',href:'#signin',text:'Sign in'})):null;
+  const curWeek=nd?nd.w.n:0;
+  const plan=el('section',null,
+    el('div',{class:'sec-h'},el('h2',{text:'6-week study plan'}),el('span',{class:'muted',style:'font-size:.88rem',text:'About 8–10 hours a week'})),
+    el('div',{class:'card plan'},WEEKS.map(w=>{const list=ALL.filter(x=>w.doms.includes(x.s.num)),c=tally(list);
+      return el('div',{class:'wk'+(w.n===curWeek?' now':'')},
+        el('div',{class:'w',text:'Week '+w.n},el('small',{text:w.n===curWeek?'You are here':w.doms.length?w.doms.length+' domain'+(w.doms.length>1?'s':''):'Final review'})),
+        el('div',{class:'d'},w.doms.length?w.doms.map(d=>{const s=SECS.find(x=>x.num===d);return el('a',{href:'#'+s.key,text:s.title})}):el('span',{text:'Retake the practice exam, reread the exam-focus notes and revisit everything you flagged.'})),
+        c.n?el('div',{class:'p'},el('span',{text:c.done+' / '+c.n+' mastered'}),progBar(c)):el('div',{class:'p'},el('a',{class:'lnk',href:'#notes',text:'My notes'})))})));
+  return[
+    el('section',{class:'dhead'},el('h1',{text:'Your CMA preparation'}),
+      el('div',{class:'facts'},el('span',null,el('b',{text:'60'}),' scenario-based questions'),el('span',null,el('b',{text:'14'}),' domains'),el('span',null,el('b',{text:'296'}),' curated readings'),el('a',{class:'lnk',href:'#start',text:'Exam resources ('+startC.done+'/'+startC.n+')'}))),
+    nudge,
+    el('div',{class:'hello'},nextCard,prog),
+    plan];
 }
-const short=t=>t.replace(/\s*\(.*?\)/,'').replace('Best Practices – ','').replace('Anaplan ','');
 
-// ---- domain ----
+// ---- domains list + search ----
+function domainsView(){
+  const inp=el('input',{type:'search',id:'q',placeholder:'Search all readings and your notes','aria-label':'Search readings and notes',autocomplete:'off'});inp.value=q;
+  const results=el('div');
+  const draw=()=>{results.replaceChildren(...(q?searchResults():domainList()))};
+  let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{q=inp.value.trim();draw()},150)});
+  draw();
+  return[el('section',{class:'dhead'},el('h1',{text:'Domains'}),el('p',{text:'The 14 areas of the official CMA study guide. Open one to see its readings, key concepts and how the exam tests it.'})),
+    el('div',{class:'search'},ic('search'),inp),results];
+}
+function domainRow(s,sub){const c=tally(linksOf(SECS.indexOf(s)));
+  return el('a',{class:'di',href:'#'+s.key},el('span',{class:'n',text:s.num?String(s.num):'—'}),el('span',{class:'t'},nameOf(s),el('small',{text:sub})),
+    el('span',{class:'p'},el('span',{text:c.done+' / '+c.n+' mastered'}),progBar(c)),el('span',{class:'chev'},ic('chev')))}
+function domainList(){
+  return[el('div',{class:'card dl',style:'margin-bottom:28px'},domainRow(START,'Start here · practice exam, study guide, registration')),
+    el('div',{class:'card dl'},DOMS.map(s=>domainRow(s,'Week '+(weekOf[s.num]||'–')+' · '+s.cl.length+' key concepts')))];
+}
+function searchResults(){
+  const t=q.toLowerCase();const hits=ALL.filter(x=>(x.l.t+' '+x.it.type+' '+x.it.why+' '+(get(x.l.id).n||'')+' '+x.s.title).toLowerCase().includes(t));
+  if(!hits.length)return[el('div',{class:'card empty',text:'Nothing matches “'+q+'”. Try a shorter word, such as ALM or sparsity.'})];
+  const box=el('div',{class:'card list'});
+  SECS.forEach((s,si)=>{const l=hits.filter(x=>x.si===si);if(l.length)box.append(el('div',{class:'grp',text:nameOf(s)}),...l.map(rowNode))});
+  return[el('p',{class:'muted',style:'margin:0 0 12px;font-size:.88rem',text:hits.length+' reading'+(hits.length===1?'':'s')+' found'}),box];
+}
+
+// ---- domain page ----
 function domain(si){
   const s=SECS[si],list=linksOf(si),c=tally(list),ct=conceptTally([s]),isStart=!s.num;
+  const pick=el('select',{class:'pick','aria-label':'Switch domain'},el('option',{value:'start',text:'Official exam resources'}),DOMS.map(d=>el('option',{value:d.key,text:d.num+'. '+d.title})));
+  pick.value=s.key;pick.addEventListener('change',()=>{dtab='read';listFilter='all';go(pick.value)});
   const head=el('section',{class:'dhead'},
-    el('div',{class:'crumb'},el('span',{class:'big',text:s.code}),el('span',{class:'eyebrow',text:isStart?'Before you begin':'Domain '+s.code+' of 14'+(weekOf[s.num]?' · Week '+weekOf[s.num]+' of the plan':'')})),
-    el('h1',{text:isStart?'Official exam resources':s.title}),
+    el('div',{class:'dtop'},el('div',{class:'crumbs'},el('a',{href:'#domains',text:'← All domains'})),pick),
+    el('span',{class:'label',text:isStart?'Before you begin':'Domain '+s.num+' of 14'+(weekOf[s.num]?' · Week '+weekOf[s.num]:'')}),
+    el('h1',{text:nameOf(s)}),
     el('p',{text:s.intro[0]||''}),
-    el('div',{class:'dstats'},barNode(c),el('span',null,el('b',{text:c.done+'/'+c.n}),' mastered'),el('span',null,el('b',{text:String(c.doing)}),' studying'),s.cl.length?el('span',null,el('b',{text:ct.d+'/'+ct.n}),' concepts'):null,c.flag?el('span',null,el('b',{text:String(c.flag)}),' flagged'):null));
-  const out=[head];
-  if(isStart){
-    out.push(el('div',{class:'kit'},
-      el('div',{class:'panel infos'},el('div',{class:'ph'},el('h3',{text:'About the exam'})),el('div',{class:'pb'},s.intro.slice(1).map(t=>el('p',{text:t})))),
-      el('div',{class:'panel'},el('div',{class:'ph'},el('h3',{text:'How to use this hub'})),el('div',{class:'pb',style:'display:grid;gap:8px;font-size:.88rem'},
-        el('p',{style:'margin:0',text:'Take the practice exam once at the start as a baseline. Then work through the domains in the order of the 6-week plan.'}),
-        el('p',{style:'margin:0',text:'For each reading, set Studying when you open it and Mastered once you could answer an exam scenario on it. Flag anything you want to revisit in the final week, and keep notes as you go.'}),
-        el('a',{class:'lnk',href:'#overview',text:'See the 6-week plan →'})))));
+    el('div',{class:'dprog'},progBar(c),el('span',{text:c.done+' of '+c.n+' readings mastered'}),s.cl.length?el('span',{text:'· '+ct.d+' of '+ct.n+' concepts'}):null));
+  const tabs=isStart?[['read','Readings',c.n],['about','About the exam',null]]:[['read','Readings',c.n],['concepts','Key concepts',s.cl.length],['focus','Exam focus',null]];
+  if(!tabs.some(t=>t[0]===dtab))dtab='read';
+  const tabbar=el('div',{class:'ptabs',role:'tablist'},tabs.map(([k,l,n])=>el('button',{role:'tab','aria-selected':String(dtab===k),onclick:()=>{dtab=k;render()}},l,n!=null?el('span',{class:'c',text:String(n)}):null)));
+  let body;
+  if(dtab==='read'){
+    const fc={all:c.n,todo:c.todo,doing:c.doing,done:c.done,flag:c.flag};
+    const chips=el('div',{class:'chips',role:'group','aria-label':'Show'},[['all','All'],['todo',ST.todo],['doing',ST.doing],['done',ST.done],['flag','Flagged']].map(([k,l])=>el('button',{'aria-pressed':String(listFilter===k),onclick:()=>{listFilter=k;render()}},l+' '+fc[k])));
+    const shown=list.filter(x=>{const v=get(x.l.id);return listFilter==='all'||(listFilter==='flag'?v.f:v.s===listFilter)});
+    body=el('div',{style:'display:grid;gap:14px'},chips,el('div',{class:'card list'},shown.length?shown.map(rowNode):el('div',{class:'empty',text:'No readings here yet.'})));
+  }else if(dtab==='concepts'){
+    body=el('div',{style:'display:grid;gap:10px'},el('p',{class:'muted',style:'margin:0;font-size:.9rem',text:'Tick each concept once you could explain it without notes.'}),
+      el('div',{class:'card'},el('ul',{class:'concepts'},s.cl.map((t,i)=>{const id=cid(s,i);const inp=el('input',{type:'checkbox',id:'cb-'+id});inp.checked=get(id).s==='done';inp.addEventListener('change',()=>{setState(id,{s:inp.checked?'done':'todo'});render()});return el('li',null,el('label',{for:'cb-'+id},inp,el('span',{text:t})))}))));
+  }else if(dtab==='focus'){
+    body=el('div',{class:'card focus'},el('span',{class:'label',text:'How the exam tests this domain'}),el('p',{text:s.angle}));
   }else{
-    const ul=el('ul',{class:'cl'},s.cl.map((t,i)=>{const id=cid(s,i),on=get(id).s==='done';const inp=el('input',{type:'checkbox',id:'cb-'+id});inp.checked=on;inp.addEventListener('change',()=>{setState(id,{s:inp.checked?'done':'todo'});render()});return el('li',null,el('label',{for:'cb-'+id},inp,el('span',{text:t})))}));
-    out.push(el('div',{class:'kit'},
-      el('div',{class:'panel'},el('div',{class:'ph'},el('h3',{text:'Concepts to explain cold'}),el('span',{class:'aside',text:'Tick each one you could teach without notes'})),ul),
-      el('div',{class:'panel scen'},el('div',{class:'ph'},el('h3',{text:'How the exam tests this'})),el('div',{class:'pb'},el('p',{text:s.angle})))));
+    body=el('div',{class:'card focus'},s.intro.slice(1).map(t=>el('p',{text:t})),el('p',{class:'muted',style:'font-size:.92rem',text:'Take the practice exam at the start as a baseline and again in week 6. Set a reading to Studying when you open it, Mastered when you could answer an exam scenario on it, and flag anything to revisit before the exam.'}));
   }
-  const fc={all:c.n,todo:c.todo,doing:c.doing,done:c.done,flag:c.flag};
-  const seg=el('div',{class:'seg',role:'group','aria-label':'Filter readings'},[['all','All'],['todo',ST.todo],['doing',ST.doing],['done',ST.done],['flag','Flagged']].map(([k,l])=>el('button',{'aria-pressed':String(listFilter===k),onclick:()=>{listFilter=k;render()}},l,el('span',{class:'k',text:String(fc[k])}))));
-  const shown=list.filter(x=>{const v=get(x.l.id);return listFilter==='all'||(listFilter==='flag'?v.f:v.s===listFilter)});
-  out.push(el('section',{class:'panel'},el('div',{class:'ph'},el('h3',{text:'Reading list'}),el('div',{class:'tools'},seg)),
-    shown.length?el('div',{class:'rl'},shown.map(rowNode)):el('p',{class:'none',text:'No readings match this filter.'})));
   const prev=SECS[si-1],next=SECS[si+1];
-  out.push(el('nav',{class:'pn','aria-label':'Domain navigation'},
-    prev?el('a',{href:'#'+prev.key},el('span',{class:'eyebrow',text:'← Previous'}),el('b',{text:prev.num?prev.code+' '+prev.title:'Official exam resources'})):el('a',{href:'#overview'},el('span',{class:'eyebrow',text:'← Back'}),el('b',{text:'Overview'})),
-    next?el('a',{class:'r',href:'#'+next.key},el('span',{class:'eyebrow',text:'Next →'}),el('b',{text:next.code+' '+next.title})):el('a',{class:'r',href:'#notes'},el('span',{class:'eyebrow',text:'Next →'}),el('b',{text:'Notebook and revision list'}))));
-  return out;
+  const pn=el('nav',{class:'pn','aria-label':'Previous and next'},
+    prev?el('a',{class:'card',href:'#'+prev.key,onclick:()=>{dtab='read';listFilter='all'}},el('small',{text:'← Previous'}),el('b',{text:nameOf(prev)})):null,
+    next?el('a',{class:'card r',href:'#'+next.key,onclick:()=>{dtab='read';listFilter='all'}},el('small',{text:'Next →'}),el('b',{text:nameOf(next)})):el('a',{class:'card r',href:'#notes'},el('small',{text:'Next →'}),el('b',{text:'My notes'})));
+  return[head,el('section',{style:'display:grid;gap:18px'},tabbar,body),pn];
 }
 
 function rowNode(x){
   const id=x.l.id,v=get(id);
-  const st=el('div',{class:'st',role:'group','aria-label':'Progress on '+x.l.t},['todo','doing','done'].map(k=>el('button',{'data-v':k,'aria-pressed':String(v.s===k),text:ST[k],onclick:()=>{setState(id,{s:k});refreshRow(id)}})));
-  const fl=el('button',{class:'flagb','aria-pressed':String(!!v.f),title:'Flag to revisit before the exam',text:v.f?'⚑ Flagged':'⚐ Revisit',onclick:()=>{setState(id,{f:!get(id).f});refreshRow(id)}});
-  const a=el('a',{href:safe(x.l.u),target:'_blank',rel:'noopener'},x.l.t,el('span',{class:'x',text:'↗'}));
+  const sel=el('select',{class:'status','data-s':v.s,'aria-label':'Progress on '+x.l.t},['todo','doing','done'].map(k=>el('option',{value:k,text:ST[k]})));
+  sel.value=v.s;sel.addEventListener('change',()=>{setState(id,{s:sel.value});refreshRow(id)});
+  const fl=el('button',{class:'flag','aria-pressed':String(!!v.f),'aria-label':v.f?'Remove revision flag':'Flag for revision',title:v.f?'Flagged for revision':'Flag for revision',onclick:()=>{setState(id,{f:!get(id).f});refreshRow(id);toast(get(id).f?'Flagged for revision':'Flag removed')}},ic('flag'));
+  const a=el('a',{class:'t',href:safe(x.l.u),target:'_blank',rel:'noopener'},x.l.t,ic('ext'));
   a.addEventListener('click',()=>{if(get(id).s==='todo'){setState(id,{s:'doing'});setTimeout(()=>refreshRow(id),50);toast('Marked as Studying')}});
-  const node=el('div',{class:'row','data-s':v.s,id:'r-'+id},
-    el('div',{class:'rh'},el('div',{class:'rt'},a,el('div',{class:'rmeta'},el('span',{class:'src',text:x.it.type}),el('span',{text:x.it.why}))),el('div',{class:'ctl'},st,fl)));
+  const node=el('div',{class:'it','data-s':v.s,id:'r-'+id},el('div',{class:'ih'},el('div',null,a,el('div',{class:'why'},el('b',{text:x.it.type+' · '}),x.it.why)),el('div',{class:'ctl'},sel,fl)));
   const has=v.n&&v.n.trim(),nr=el('div',{class:'nrow'});
   if(openNotes.has(id)){
     const ta=el('textarea',{id:'n-'+id,placeholder:'Key rules, Planual numbers, the trap an exam question could set…','aria-label':'Notes on '+x.l.t});ta.value=v.n||'';
     const sv=el('span',{class:'saved',text:has?'Saved':''});
     ta.addEventListener('input',()=>{sv.textContent='Saving…';queueNote(id,ta.value,sv)});
     ta.addEventListener('blur',()=>setTimeout(()=>{if(dirty&&!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))render()},0));
-    nr.append(ta,el('button',{class:'lnk',text:'Done',onclick:()=>{flushNote(id,ta.value);openNotes.delete(id);refreshRow(id)}}),sv);
+    nr.append(ta,el('button',{class:'btn',style:'padding:6px 14px;font-size:.84rem',text:'Done',onclick:()=>{flushNote(id,ta.value);openNotes.delete(id);refreshRow(id)}}),sv);
   }else{
-    nr.append(el('button',{class:'lnk',text:has?'Edit notes':'+ Add notes',onclick:()=>{openNotes.add(id);refreshRow(id);const t=document.getElementById('n-'+id);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}));
-    if(v.at)nr.append(el('span',{class:'when',text:'Updated '+fmt(v.at)}));
-    if(has)nr.append(el('div',{class:'npv',text:v.n}));
+    if(has)nr.append(el('div',{class:'note',text:v.n}));
+    nr.append(el('button',{class:'lnk',text:has?'Edit note':'Add note',onclick:()=>{openNotes.add(id);refreshRow(id);const t=document.getElementById('n-'+id);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}));
   }
   node.append(nr);return node;
 }
-function refreshRow(id){const o=document.getElementById('r-'+id);const x=ALL.find(y=>y.l.id===id);if(o&&x)o.replaceWith(rowNode(x));buildNav()}
+function refreshRow(id){const ae=document.activeElement;if(!(ae&&ae.tagName==='TEXTAREA')&&!(ae&&ae.id==='q')){const y=scrollY;render();scrollTo(0,y);const f=document.querySelector('#r-'+id+' select.status');return}const o=document.getElementById('r-'+id);const x=ALL.find(y=>y.l.id===id);if(o&&x)o.replaceWith(rowNode(x))}
 
-// ---- notebook ----
+// ---- my notes ----
 function notebook(){
-  const out=[el('section',{class:'dhead'},el('div',{class:'crumb'},el('span',{class:'big',text:'✎'}),el('span',{class:'eyebrow',text:'Revision'})),el('h1',{text:'Notebook and revision list'}),el('p',{text:'Every reading you flagged or wrote notes on, grouped by domain. Use it for the final week of the plan.'}),
-    el('div',{class:'tools'},el('button',{class:'btn primary',text:'Export notes as Markdown',onclick:exportNotes}),el('button',{class:'btn',text:'Back up progress',onclick:backup}),el('label',{class:'btn',for:'restore'},'Restore from backup'),restoreInput()),
-    el('p',{style:'margin:0;font-size:.84rem;color:var(--muted)',text:'Your progress is saved in this browser. Back it up to move it to another device or browser, or before clearing your browsing data.'}))];
-  const box=el('section',{class:'panel nb'});let any=false;
+  const all=tally(ALL);
+  const out=[el('section',{class:'dhead'},el('h1',{text:'My notes'}),el('p',{text:'Everything you flagged or wrote notes on, grouped by domain. Use it for your final review.'}),
+    el('div',{class:'tools',style:'margin-top:6px'},el('button',{class:'btn primary',text:'Export notes',onclick:exportNotes}),el('button',{class:'btn',text:'Back up progress',onclick:backup}),el('label',{class:'btn',for:'restore'},'Restore backup'),restoreInput()),
+    el('p',{style:'font-size:.85rem',text:fuser?'Your notes are saved to your account.':'Your notes are saved in this browser. Back them up to move them to another device.'}))];
+  const box=el('div',{class:'card list'});let any=false;
   SECS.forEach((s,si)=>{const list=linksOf(si).filter(x=>{const v=get(x.l.id);return v.f||(v.n&&v.n.trim())});if(!list.length)return;any=true;
-    box.append(el('h4',{text:s.code+' · '+(s.num?s.title:'Official exam resources')}),el('div',{class:'rl'},list.map(rowNode)))});
-  if(!any)box.append(el('p',{class:'none',text:'Nothing here yet. Add notes or flag readings from any domain and they will be collected here.'}));
-  out.push(box);return out;
+    box.append(el('div',{class:'grp',text:nameOf(s)}),...list.map(rowNode))});
+  if(!any)box.append(el('div',{class:'empty',text:'Nothing yet. Flag a reading or add a note from any domain and it will appear here.'}));
+  out.push(el('section',null,el('div',{class:'sec-h'},el('h2',{text:all.flag+' flagged · '+all.notes+' with notes'})),box));
+  return out;
 }
-function searchView(){
-  const t=q.toLowerCase();const hits=ALL.filter(x=>(x.l.t+' '+x.it.type+' '+x.it.why+' '+(get(x.l.id).n||'')+' '+x.s.title).toLowerCase().includes(t));
-  const out=[el('section',{class:'dhead'},el('span',{class:'eyebrow',text:'Search'}),el('h1',{text:hits.length+' result'+(hits.length===1?'':'s')+' for “'+q+'”'}))];
-  const box=el('section',{class:'panel nb'});
-  SECS.forEach((s,si)=>{const l=hits.filter(x=>x.si===si);if(l.length)box.append(el('h4',{text:s.code+' · '+(s.num?s.title:'Official exam resources')}),el('div',{class:'rl'},l.map(rowNode)))});
-  if(!hits.length)box.append(el('p',{class:'none',text:'No readings or notes match. Try a shorter term, such as “ALM” or “sparsity”.'}));
-  out.push(box);return out;
-}
-
 // ---- persistence ----
 function setState(id,patch){state[id]=Object.assign({},get(id),patch,{at:Date.now()});cache();write(id)}
 // Cloud sync (Firebase). Off until firebase-config.js holds a project config; the site then works in browser-only mode.
@@ -550,7 +556,7 @@ function googleSignIn(){authRun(async()=>{const pr=new firebase.auth.GoogleAuthP
 function signinView(){
   const head=el('section',{class:'dhead'},el('span',{class:'eyebrow',text:'Your account'}),el('h1',{text:fuser?'You’re signed in':'Sign in to save your progress'}),
     el('p',{text:fuser?'Your statuses, flags, concept ticks and notes are saved to your account and sync on every device where you sign in.':'Create a free account to keep your statuses, flags, concept ticks and notes on every browser and device. Anything you’ve already done here is added to your account when you sign in.'}));
-  if(!fb)return[head,el('section',{class:'panel'},el('p',{class:'none',text:'Accounts aren’t available on this copy of the hub. Your progress is saved in this browser; use Back up progress in the Notebook to move it.'}))];
+  if(!fb)return[head,el('section',{class:'panel'},el('p',{class:'none',text:'Accounts aren’t available on this copy of the hub. Your progress is saved in this browser; use Back up progress in My notes to move it.'}))];
   if(fuser){
     return[head,el('section',{class:'panel auth'},el('div',{class:'pb'},
       el('p',null,'Signed in as ',el('b',{text:fuser.email||fuser.displayName||'your account'})),
@@ -588,9 +594,7 @@ function exportNotes(){
 }
 
 // ---- wire up ----
-window.addEventListener('hashchange',()=>{q='';$('#q').value='';listFilter='all';render();window.scrollTo(0,0)});
-$('#jump').addEventListener('change',e=>go(e.target.value));
-let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();render()},160)});
+window.addEventListener('hashchange',()=>{const k=route();if(k!=='domains')q='';listFilter='all';render();window.scrollTo(0,0)});
 $('#acct').addEventListener('click',()=>go('signin'));
 loadLocal();render();connect();
 })();
