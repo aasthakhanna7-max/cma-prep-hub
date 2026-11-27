@@ -550,7 +550,7 @@ function overview(){
   const how=el('section',{class:'how'},
     el('h2',{text:'How progress is tracked'}),
     el('ol',null,
-      el('li',null,el('span',{class:'step','data-s':'doing'},ic('doing')),el('div',null,el('b',{text:'Studying'}),el('span',{text:'Opening a reading marks it as Studying.'}))),
+      el('li',null,el('span',{class:'step','data-s':'doing'},ic('doing')),el('div',null,el('b',{text:'Studying'}),el('span',{text:'Set a reading to Studying while you’re working through it.'}))),
       el('li',null,el('span',{class:'step','data-s':'done'},ic('done')),el('div',null,el('b',{text:'Mastered'}),el('span',{text:'Mark it Mastered when you could answer an exam scenario on it.'}))),
       el('li',null,el('span',{class:'step','data-s':'concept'},el('span',{class:'tick',text:'✓'})),el('div',null,el('b',{text:'Concepts'}),el('span',{text:'Tick each key concept you could explain without notes.'}),el('a',{class:'lnk',href:'#'+((nextDomain()||ORDER[0]).key),onclick:()=>{nextTab='concepts'},text:'Tick concepts in '+short2((nextDomain()||ORDER[0]).title)+' →'})))),
     el('p',{class:'meta small',text:'A domain is Complete when every reading is mastered and every concept is ticked.'}));
@@ -642,7 +642,6 @@ function rowNode(x){
   const steps=el('div',{class:'steps',role:'radiogroup','aria-label':'Progress on '+x.l.t},['todo','doing','done'].map(k=>el('button',{type:'button',role:'radio','data-v':k,'aria-checked':String(v.s===k),onclick:()=>{if(get(id).s!==k){setState(id,{s:k});refreshRow(id)}}},ic(k),el('span',{text:ST[k]}))));
   const fl=el('button',{class:'flag','aria-pressed':String(!!v.f),'aria-label':v.f?'Remove revision flag':'Flag for revision',title:v.f?'Flagged for revision':'Flag for revision',onclick:()=>{setState(id,{f:!get(id).f});refreshRow(id);toast(get(id).f?'Flagged for revision':'Flag removed')}},ic('flag'));
   const a=el('a',{class:'t',href:safe(x.l.u),target:'_blank',rel:'noopener'},x.l.t,ic('ext'));
-  a.addEventListener('click',()=>{if(get(id).s==='todo'){setState(id,{s:'doing'});setTimeout(()=>refreshRow(id),50);toast('Marked as Studying')}});
   const node=el('div',{class:'it','data-s':v.s,id:'r-'+id},el('div',{class:'ih'},el('div',null,a,el('div',{class:'why'},el('b',{text:x.it.type+' · '}),x.it.why)),el('div',{class:'ctl'},steps,fl)));
   const has=v.n&&v.n.trim(),nr=el('div',{class:'nrow'});
   if(openNotes.has(id)){
