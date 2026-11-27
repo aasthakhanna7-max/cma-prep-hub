@@ -175,9 +175,18 @@ textarea{width:100%;min-height:100px;padding:10px 12px;border:1px solid var(--li
 .concepts{list-style:none;margin:0;padding:4px 0}
 .concepts li{border-top:1px solid var(--line)}
 .concepts li:first-child{border-top:0}
-.concepts label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:12px 22px;cursor:pointer;line-height:1.45}
-.concepts input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--done)}
-.concepts input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
+.concepts label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 22px;cursor:pointer;line-height:1.45}
+.concepts label:hover{background:var(--soft)}
+.concepts input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:2px solid var(--muted);border-radius:6px;background:transparent;background-color:transparent;box-shadow:none;opacity:1;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.concepts input::after{content:"";width:6px;height:11px;border:solid var(--surface);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.concepts input:checked{background:var(--done);border-color:var(--done)}
+.concepts input:checked::after{opacity:1}
+.concepts .st{font-size:.78rem;color:var(--faint);white-space:nowrap}
+.concepts input:checked~.st{color:var(--done)}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;background:var(--accent-soft);border-radius:var(--r);font-size:.9rem}
+.cbar b{font-weight:600}
+.how li .lnk{font-size:.86rem;margin-top:4px;justify-self:start}
+.concepts input:checked+span{color:var(--muted)}
 .focus{padding:22px 24px;display:grid;gap:12px;font-size:1rem;line-height:1.65}
 .focus p{margin:0}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -368,7 +377,7 @@ const ICON={
   moon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 };
 function ic(name){const s=document.createElement('span');s.style.display='contents';s.innerHTML=ICON[name];return s}
-let dtab='read';
+let dtab='read',nextTab=null;
 const nameOf=s=>s.num?s.title:'Official exam resources';
 
 // ---- topics (domains grouped by subject) ----
@@ -410,6 +419,7 @@ const DSTATE={todo:'Not started',doing:'In progress',done:'Complete'};
 function badge(st){return el('span',{class:'badge','data-s':st},ic(st),DSTATE[st])}
 function nextDomain(){for(const s of ORDER){if(domState(s)!=='done')return s}return null}
 const WEEK=7*864e5;
+const short2=t=>{const m=t.match(/\(([^)]+)\)/);return m?m[1]:t};
 
 // ---- overview ----
 function overview(){
@@ -426,7 +436,7 @@ function overview(){
   else if(nd){const c=tally(linksOf(SECS.indexOf(nd))),ct=conceptTally([nd]);
     nextCard=el('section',{class:'card next'},el('span',{class:'label',text:'Up next · '+topicOf(nd).name}),el('h2',{text:nd.title}),
       el('p',{class:'meta',text:c.done+' of '+c.n+' readings mastered · '+ct.d+' of '+ct.n+' concepts ticked'}),progBar(c),
-      el('div',{class:'row2'},el('a',{class:'btn primary',href:'#'+nd.key,text:'Continue'})),
+      el('div',{class:'row2'},el('a',{class:'btn primary',href:'#'+nd.key,text:'Continue reading'}),el('a',{class:'btn',href:'#'+nd.key,onclick:()=>{nextTab='concepts'},text:'Tick concepts'})),
       studying?el('div',{class:'resume'},'Pick up where you left off: ',el('a',{href:safe(studying.l.u),target:'_blank',rel:'noopener',text:studying.l.t})):null)}
   else nextCard=el('section',{class:'card next'},el('span',{class:'label',text:'All domains complete'}),el('h2',{text:'Time for your final review'}),el('p',{class:'meta',text:'Retake the practice exam and go through everything you flagged.'}),el('div',{class:'row2'},el('a',{class:'btn primary',href:'#notes',text:'Open my notes'})));
   const prog=el('section',{class:'card prog'},
@@ -444,7 +454,7 @@ function overview(){
     el('ol',null,
       el('li',null,el('span',{class:'step','data-s':'doing'},ic('doing')),el('div',null,el('b',{text:'Studying'}),el('span',{text:'Opening a reading marks it as Studying.'}))),
       el('li',null,el('span',{class:'step','data-s':'done'},ic('done')),el('div',null,el('b',{text:'Mastered'}),el('span',{text:'Mark it Mastered when you could answer an exam scenario on it.'}))),
-      el('li',null,el('span',{class:'step','data-s':'concept'},el('span',{class:'tick',text:'✓'})),el('div',null,el('b',{text:'Concepts'}),el('span',{text:'Tick each key concept you could explain without notes.'})))),
+      el('li',null,el('span',{class:'step','data-s':'concept'},el('span',{class:'tick',text:'✓'})),el('div',null,el('b',{text:'Concepts'}),el('span',{text:'Tick each key concept you could explain without notes.'}),el('a',{class:'lnk',href:'#'+((nextDomain()||ORDER[0]).key),onclick:()=>{nextTab='concepts'},text:'Tick concepts in '+short2((nextDomain()||ORDER[0]).title)+' →'})))),
     el('p',{class:'meta small',text:'A domain is Complete when every reading is mastered and every concept is ticked.'}));
   const nudge=(fb&&!fuser)?el('div',{class:'nudge'},el('span',{text:'Your progress is saved only in this browser. Sign in to keep it on every device.'}),el('a',{class:'btn primary',href:'#signin',text:'Sign in'})):null;
   return[
@@ -499,7 +509,7 @@ function domain(si){
     el('h1',{text:nameOf(s)}),
     el('p',{text:s.intro[0]||''}),
     el('div',{class:'dprog'},s.num?badge(domState(s)):null,progBar(c),el('span',{text:c.done+' of '+c.n+' readings mastered'}),s.cl.length?el('span',{text:'· '+ct.d+' of '+ct.n+' concepts ticked'}):null));
-  const tabs=isStart?[['read','Readings',c.n],['about','About the exam',null]]:[['read','Readings',c.n],['concepts','Key concepts',s.cl.length],['focus','Exam focus',null]];
+  const tabs=isStart?[['read','Readings',c.n],['about','About the exam',null]]:[['read','Readings',c.n],['concepts','Key concepts',ct.d+'/'+s.cl.length],['focus','Exam focus',null]];
   if(!tabs.some(t=>t[0]===dtab))dtab='read';
   const tabbar=el('div',{class:'ptabs',role:'tablist'},tabs.map(([k,l,n])=>el('button',{role:'tab','aria-selected':String(dtab===k),onclick:()=>{dtab=k;render()}},l,n!=null?el('span',{class:'c',text:String(n)}):null)));
   let body;
@@ -507,10 +517,11 @@ function domain(si){
     const fc={all:c.n,todo:c.todo,doing:c.doing,done:c.done,flag:c.flag};
     const chips=el('div',{class:'chips',role:'group','aria-label':'Show'},[['all','All'],['todo',ST.todo],['doing',ST.doing],['done',ST.done],['flag','Flagged']].map(([k,l])=>el('button',{'aria-pressed':String(listFilter===k),onclick:()=>{listFilter=k;render()}},l+' '+fc[k])));
     const shown=list.filter(x=>{const v=get(x.l.id);return listFilter==='all'||(listFilter==='flag'?v.f:v.s===listFilter)});
-    body=el('div',{style:'display:grid;gap:14px'},chips,el('div',{class:'card list'},shown.length?shown.map(rowNode):el('div',{class:'empty',text:'No readings here yet.'})));
+    const cbar=s.cl.length?el('div',{class:'cbar'},el('span',null,'Also tick the ',el('b',{text:'key concepts'}),' you can explain: '+ct.d+' of '+ct.n+' ticked.'),el('button',{class:'btn',type:'button',text:'Tick concepts',onclick:()=>{dtab='concepts';render();scrollTo(0,0)}})):null;
+    body=el('div',{style:'display:grid;gap:14px'},chips,el('div',{class:'card list'},shown.length?shown.map(rowNode):el('div',{class:'empty',text:'No readings here yet.'})),cbar);
   }else if(dtab==='concepts'){
-    body=el('div',{style:'display:grid;gap:10px'},el('p',{class:'muted',style:'margin:0;font-size:.9rem',text:'Tick each concept once you could explain it without notes.'}),
-      el('div',{class:'card'},el('ul',{class:'concepts'},s.cl.map((t,i)=>{const id=cid(s,i);const inp=el('input',{type:'checkbox',id:'cb-'+id});inp.checked=get(id).s==='done';inp.addEventListener('change',()=>{setState(id,{s:inp.checked?'done':'todo'});const y=scrollY;render();scrollTo(0,y)});return el('li',null,el('label',{for:'cb-'+id},inp,el('span',{text:t})))}))));
+    body=el('div',{style:'display:grid;gap:10px'},el('p',{class:'muted',style:'margin:0;font-size:.9rem',text:'Tick the box next to each concept you could explain without notes. Ticks save straight away and count towards this domain’s progress ('+ct.d+' of '+ct.n+' ticked).'}),
+      el('div',{class:'card'},el('ul',{class:'concepts'},s.cl.map((t,i)=>{const id=cid(s,i);const inp=el('input',{type:'checkbox',id:'cb-'+id});inp.checked=get(id).s==='done';inp.addEventListener('change',()=>{setState(id,{s:inp.checked?'done':'todo'});const y=scrollY;render();scrollTo(0,y)});return el('li',null,el('label',{for:'cb-'+id},inp,el('span',{text:t}),el('span',{class:'st',text:inp.checked?'I can explain this':'Not yet'})))}))));
   }else if(dtab==='focus'){
     body=el('div',{class:'card focus'},el('span',{class:'label',text:'How the exam tests this domain'}),el('p',{text:s.angle}));
   }else{
@@ -694,7 +705,7 @@ function exportNotes(){
 }
 
 // ---- wire up ----
-window.addEventListener('hashchange',()=>{const k=route();if(k!=='domains')q='';listFilter='all';render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{const k=route();if(k!=='domains')q='';listFilter='all';dtab=nextTab||'read';nextTab=null;render();window.scrollTo(0,0)});
 $('#acct').addEventListener('click',()=>go('signin'));
 $('#theme').addEventListener('click',toggleTheme);paintTheme();
 loadLocal();render();connect();
