@@ -208,6 +208,61 @@ textarea{width:100%;min-height:100px;padding:10px 12px;border:1px solid var(--li
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .err{color:var(--flag);background:var(--flag-soft);padding:9px 12px;border-radius:8px;font-size:.86rem}
 .nudge{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--accent-soft);border-radius:var(--r);font-size:.92rem}
+.small{font-size:.82rem}
+.meta{color:var(--muted);font-size:.9rem;margin:0}
+.meta.small{font-size:.84rem}
+.sec-h.tight{margin-bottom:10px}
+.sec-h.tight h2{font-size:1.15rem}
+.iconbtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.iconbtn:hover{border-color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:500;padding:3px 10px 3px 8px;border-radius:999px;background:var(--todo-soft);color:var(--muted);white-space:nowrap;justify-self:end}
+.badge[data-s="doing"]{background:var(--doing-soft);color:var(--doing)}
+.badge[data-s="done"]{background:var(--done-soft);color:var(--done)}
+.how{display:grid;gap:14px}
+.how h2{font-size:1.35rem}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.how li div{display:grid;gap:2px;font-size:.88rem;color:var(--muted);line-height:1.45}
+.how li b{color:var(--ink);font-weight:600;font-size:.95rem}
+.step{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none}
+.step[data-s="doing"]{background:var(--doing-soft);color:var(--doing)}
+.step[data-s="done"]{background:var(--done-soft);color:var(--done)}
+.step[data-s="concept"]{background:var(--accent-soft);color:var(--link);font-weight:700}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.topic{padding:20px 22px;display:grid;gap:12px;align-content:start}
+.topic .th{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.topic h3{font-size:1.1rem}
+.topic ul{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.topic li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.topic li a{color:var(--ink);text-decoration:none;font-size:.92rem;min-width:0}
+.topic li a:hover{color:var(--link);text-decoration:underline}
+.di .p{justify-items:end}
+.di{grid-template-columns:minmax(0,1fr) 170px 20px}
+.di .p .bar{justify-self:stretch}
+.steps{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;gap:2px}
+.steps button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.steps button:hover{color:var(--ink)}
+.steps button[aria-checked="true"][data-v="todo"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.steps button[aria-checked="true"][data-v="doing"]{background:var(--doing-soft);color:var(--doing)}
+.steps button[aria-checked="true"][data-v="done"]{background:var(--done-soft);color:var(--done)}
+button.note{text-align:left;border:1px solid transparent;cursor:text;color:var(--ink);font:inherit;font-size:.9rem;width:100%}
+button.note:hover{border-color:var(--line)}
+.sync-card{padding:8px 0}
+.sc-h{padding:18px 22px 10px;display:grid;gap:6px}
+.sc-h h2{font-size:1.2rem}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--line)}
+.opt>div:first-child{display:grid;gap:2px;flex:1 1 280px;font-size:.88rem;color:var(--muted)}
+.opt b{color:var(--ink);font-weight:600;font-size:.95rem}
+@media (max-width:820px){.how ol,.topics{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .di{grid-template-columns:minmax(0,1fr) 16px}
+  .di .p{justify-items:start;grid-column:1;grid-row:2}
+  .di .p .badge{justify-self:start}
+  .di .chev{grid-column:2;grid-row:1/3}
+  .ctl{justify-content:space-between;width:100%}
+  .steps{flex:1}
+  .steps button{flex:1;justify-content:center;padding:6px 6px}
+}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .none{padding:24px;color:var(--muted)}
 .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
@@ -226,9 +281,7 @@ textarea{width:100%;min-height:100px;padding:10px 12px;border:1px solid var(--li
   main{padding-block:28px 40px;gap:32px}
   .wk{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 18px}
   .wk .p{text-align:left}
-  .di{grid-template-columns:28px minmax(0,1fr) 16px;padding:14px 16px}
-  .di .p{grid-column:2;grid-row:2;text-align:left}
-  .di .chev{grid-column:3;grid-row:1/3}
+  .di{padding:14px 16px}
   .it{padding:16px 18px}
   .ih{grid-template-columns:minmax(0,1fr)}
   .concepts label{padding:12px 18px}
@@ -252,6 +305,7 @@ textarea{width:100%;min-height:100px;padding:10px 12px;border:1px solid var(--li
     </nav>
     <div class="right">
       <span class="sync" id="sync" data-k="wait" title="Where your progress is saved"><i></i><span id="syncT">Loading…</span></span>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch appearance"></button>
       <button class="acct" id="acct" type="button" hidden>Sign in</button>
     </div>
   </div>
@@ -306,11 +360,33 @@ const ICON={
   ext:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   flag:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>',
   search:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  todo:'<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  doing:'<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>',
+  done:'<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  sun:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 };
 function ic(name){const s=document.createElement('span');s.style.display='contents';s.innerHTML=ICON[name];return s}
 let dtab='read';
 const nameOf=s=>s.num?s.title:'Official exam resources';
+
+// ---- topics (domains grouped by subject) ----
+const TOPICS=[
+  {name:'Model building and lifecycle',blurb:'Building, deploying and tuning models.',nums:[1,7,13,14]},
+  {name:'Data and integration',blurb:'Hubs, loads, orchestration and the wider landscape.',nums:[4,5,9,6]},
+  {name:'User experience and extensions',blurb:'What planners use day to day.',nums:[12,2,10]},
+  {name:'Delivery and governance',blurb:'Running projects and a Center of Excellence.',nums:[3,8,11]}
+].map(t=>Object.assign(t,{doms:t.nums.map(n=>SECS.find(s=>s.num===n))}));
+const ORDER=TOPICS.flatMap(t=>t.doms);
+const topicOf=s=>TOPICS.find(t=>t.nums.includes(s.num));
+
+// ---- theme ----
+const TK='cma-theme';
+function curTheme(){return document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function paintTheme(){const b=$('#theme'),d=curTheme()==='dark';b.replaceChildren(ic(d?'sun':'moon'));b.setAttribute('aria-label',d?'Switch to light appearance':'Switch to dark appearance');b.title=d?'Light appearance':'Dark appearance'}
+function toggleTheme(){const t=curTheme()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(TK,t)}catch(e){}paintTheme()}
+try{const s=localStorage.getItem(TK);if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s)}catch(e){}
 
 // ---- routing ----
 function route(){const h=location.hash.slice(1);if(['overview','domains','notes','signin','start'].includes(h))return h;if(/^d\d{1,2}$/.test(h)&&SECS.some(s=>s.key===h))return h;return'overview'}
@@ -326,89 +402,103 @@ function render(){
 }
 function go(k){if(location.hash.slice(1)===k)render();else location.hash=k;window.scrollTo(0,0)}
 
-// ---- helpers ----
+// ---- progress helpers ----
 function progBar(c){return el('div',{class:'bar','aria-hidden':'true'},el('i',{style:'width:'+(c.n?c.done/c.n*100:0)+'%;background:var(--done)'}),el('i',{style:'width:'+(c.n?c.doing/c.n*100:0)+'%;background:var(--doing)'}))}
-function nextDomain(){
-  for(const w of WEEKS)for(const d of w.doms){const s=SECS.find(x=>x.num===d),c=tally(linksOf(SECS.indexOf(s)));if(c.done<c.n)return{s,w,c}}
-  return null;
-}
+function domState(s){const c=tally(linksOf(SECS.indexOf(s))),ct=conceptTally([s]);
+  if(c.done===c.n&&ct.d===ct.n)return'done';if(c.done||c.doing||ct.d)return'doing';return'todo'}
+const DSTATE={todo:'Not started',doing:'In progress',done:'Complete'};
+function badge(st){return el('span',{class:'badge','data-s':st},ic(st),DSTATE[st])}
+function nextDomain(){for(const s of ORDER){if(domState(s)!=='done')return s}return null}
+const WEEK=7*864e5;
 
 // ---- overview ----
 function overview(){
   const all=tally(ALL),cc=conceptTally(DOMS),pct=Math.round(all.done/all.n*100);
+  const doneDoms=DOMS.filter(s=>domState(s)==='done').length;
+  const recent=ALL.filter(x=>{const v=get(x.l.id);return v.s==='done'&&v.at&&Date.now()-v.at<WEEK}).length;
   const nd=nextDomain(),startC=tally(linksOf(0));
   const studying=ALL.filter(x=>get(x.l.id).s==='doing').sort((a,b)=>(get(b.l.id).at||0)-(get(a.l.id).at||0))[0];
-  const firstVisit=!all.done&&!all.doing&&!cc.d;
-  const nextCard=el('section',{class:'card next'},
-    el('span',{class:'label',text:firstVisit?'Start here':'Up next'}),
-    firstVisit
-      ?[el('h2',{text:'Take the practice exam, then begin with ALM'}),el('p',{class:'meta',style:'margin:0',text:'A cold attempt at the official practice exam shows which domains need the most work. The 6-week plan below then takes you through all 14.'}),
-        el('div',{class:'row2'},el('a',{class:'btn primary',href:'#start',text:'Open exam resources'}),el('a',{class:'lnk',href:'#d1',text:'Go to ALM'}))]
-      :nd?[el('h2',{text:nd.s.title}),el('p',{class:'meta',style:'margin:0',text:'Week '+nd.w.n+' of the plan · '+nd.c.done+' of '+nd.c.n+' readings mastered'}),progBar(nd.c),
-        el('div',{class:'row2'},el('a',{class:'btn primary',href:'#'+nd.s.key,text:'Continue'}))]
-      :[el('h2',{text:'Every domain mastered'}),el('p',{class:'meta',style:'margin:0',text:'Retake the practice exam and go through your flagged readings.'}),el('div',{class:'row2'},el('a',{class:'btn primary',href:'#notes',text:'Review my notes'}))],
-    studying?el('div',{class:'resume'},'Pick up where you left off: ',el('a',{href:safe(studying.l.u),target:'_blank',rel:'noopener',text:studying.l.t})):null);
+  const fresh=!all.done&&!all.doing&&!cc.d;
+  let nextCard;
+  if(fresh)nextCard=el('section',{class:'card next'},el('span',{class:'label',text:'Start here'}),el('h2',{text:'Take the practice exam, then pick a topic'}),
+    el('p',{class:'meta',text:'A cold attempt at the official practice exam shows where you’re weakest. Then work through the topics below, one domain at a time.'}),
+    el('div',{class:'row2'},el('a',{class:'btn primary',href:'#start',text:'Open exam resources'}),el('a',{class:'lnk',href:'#domains',text:'Browse domains'})));
+  else if(nd){const c=tally(linksOf(SECS.indexOf(nd))),ct=conceptTally([nd]);
+    nextCard=el('section',{class:'card next'},el('span',{class:'label',text:'Up next · '+topicOf(nd).name}),el('h2',{text:nd.title}),
+      el('p',{class:'meta',text:c.done+' of '+c.n+' readings mastered · '+ct.d+' of '+ct.n+' concepts ticked'}),progBar(c),
+      el('div',{class:'row2'},el('a',{class:'btn primary',href:'#'+nd.key,text:'Continue'})),
+      studying?el('div',{class:'resume'},'Pick up where you left off: ',el('a',{href:safe(studying.l.u),target:'_blank',rel:'noopener',text:studying.l.t})):null)}
+  else nextCard=el('section',{class:'card next'},el('span',{class:'label',text:'All domains complete'}),el('h2',{text:'Time for your final review'}),el('p',{class:'meta',text:'Retake the practice exam and go through everything you flagged.'}),el('div',{class:'row2'},el('a',{class:'btn primary',href:'#notes',text:'Open my notes'})));
   const prog=el('section',{class:'card prog'},
     el('span',{class:'label',text:'Your progress'}),
     el('div',{class:'big'},pct+'%',el('small',{text:'of readings mastered'})),
     progBar(all),
     el('div',{class:'legend'},
-      el('div',null,el('i',{class:'dot',style:'background:var(--done)'}),'Mastered',el('b',{text:all.done+' / '+all.n})),
-      el('div',null,el('i',{class:'dot',style:'background:var(--doing)'}),'Studying',el('b',{text:String(all.doing)})),
-      el('div',null,el('i',{class:'dot',style:'background:var(--todo)'}),'Concepts you can explain',el('b',{text:cc.d+' / '+cc.n}))));
+      el('div',null,el('i',{class:'dot',style:'background:var(--done)'}),'Readings mastered',el('b',{text:all.done+' / '+all.n})),
+      el('div',null,el('i',{class:'dot',style:'background:var(--doing)'}),'Readings in study',el('b',{text:String(all.doing)})),
+      el('div',null,el('i',{class:'dot',style:'background:var(--link)'}),'Concepts ticked',el('b',{text:cc.d+' / '+cc.n})),
+      el('div',null,el('i',{class:'dot',style:'background:var(--ink)'}),'Domains complete',el('b',{text:doneDoms+' / 14'}))),
+    el('p',{class:'meta small',text:recent?recent+' reading'+(recent===1?'':'s')+' mastered in the last 7 days.':'Mark readings as Mastered to see your weekly pace here.'}));
+  const how=el('section',{class:'how'},
+    el('h2',{text:'How progress is tracked'}),
+    el('ol',null,
+      el('li',null,el('span',{class:'step','data-s':'doing'},ic('doing')),el('div',null,el('b',{text:'Studying'}),el('span',{text:'Opening a reading marks it as Studying.'}))),
+      el('li',null,el('span',{class:'step','data-s':'done'},ic('done')),el('div',null,el('b',{text:'Mastered'}),el('span',{text:'Mark it Mastered when you could answer an exam scenario on it.'}))),
+      el('li',null,el('span',{class:'step','data-s':'concept'},el('span',{class:'tick',text:'✓'})),el('div',null,el('b',{text:'Concepts'}),el('span',{text:'Tick each key concept you could explain without notes.'})))),
+    el('p',{class:'meta small',text:'A domain is Complete when every reading is mastered and every concept is ticked.'}));
   const nudge=(fb&&!fuser)?el('div',{class:'nudge'},el('span',{text:'Your progress is saved only in this browser. Sign in to keep it on every device.'}),el('a',{class:'btn primary',href:'#signin',text:'Sign in'})):null;
-  const curWeek=nd?nd.w.n:0;
-  const plan=el('section',null,
-    el('div',{class:'sec-h'},el('h2',{text:'6-week study plan'}),el('span',{class:'muted',style:'font-size:.88rem',text:'About 8–10 hours a week'})),
-    el('div',{class:'card plan'},WEEKS.map(w=>{const list=ALL.filter(x=>w.doms.includes(x.s.num)),c=tally(list);
-      return el('div',{class:'wk'+(w.n===curWeek?' now':'')},
-        el('div',{class:'w',text:'Week '+w.n},el('small',{text:w.n===curWeek?'You are here':w.doms.length?w.doms.length+' domain'+(w.doms.length>1?'s':''):'Final review'})),
-        el('div',{class:'d'},w.doms.length?w.doms.map(d=>{const s=SECS.find(x=>x.num===d);return el('a',{href:'#'+s.key,text:s.title})}):el('span',{text:'Retake the practice exam, reread the exam-focus notes and revisit everything you flagged.'})),
-        c.n?el('div',{class:'p'},el('span',{text:c.done+' / '+c.n+' mastered'}),progBar(c)):el('div',{class:'p'},el('a',{class:'lnk',href:'#notes',text:'My notes'})))})));
   return[
     el('section',{class:'dhead'},el('h1',{text:'Your CMA preparation'}),
-      el('div',{class:'facts'},el('span',null,el('b',{text:'60'}),' scenario-based questions'),el('span',null,el('b',{text:'14'}),' domains'),el('span',null,el('b',{text:'296'}),' curated readings'),el('a',{class:'lnk',href:'#start',text:'Exam resources ('+startC.done+'/'+startC.n+')'}))),
+      el('div',{class:'facts'},el('span',null,el('b',{text:'60'}),' scenario-based questions'),el('span',null,el('b',{text:'14'}),' domains in 4 topics'),el('span',null,el('b',{text:'296'}),' curated readings'),el('a',{class:'lnk',href:'#start',text:'Exam resources ('+startC.done+'/'+startC.n+')'}))),
     nudge,
     el('div',{class:'hello'},nextCard,prog),
-    plan];
+    how,
+    el('section',null,el('div',{class:'sec-h'},el('h2',{text:'Progress by topic'}),el('a',{class:'lnk',href:'#domains',text:'All domains'})),topicCards())];
+}
+function topicCards(){
+  return el('div',{class:'topics'},TOPICS.map(t=>{const list=ALL.filter(x=>t.nums.includes(x.s.num)),c=tally(list);
+    return el('div',{class:'card topic'},
+      el('div',{class:'th'},el('h3',{text:t.name}),el('span',{class:'muted small',text:c.done+' / '+c.n})),progBar(c),
+      el('ul',null,t.doms.map(s=>el('li',null,el('a',{href:'#'+s.key,text:s.title}),badge(domState(s))))))}));
 }
 
 // ---- domains list + search ----
 function domainsView(){
   const inp=el('input',{type:'search',id:'q',placeholder:'Search all readings and your notes','aria-label':'Search readings and notes',autocomplete:'off'});inp.value=q;
-  const results=el('div');
+  const results=el('div',{style:'display:grid;gap:28px'});
   const draw=()=>{results.replaceChildren(...(q?searchResults():domainList()))};
   let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{q=inp.value.trim();draw()},150)});
   draw();
-  return[el('section',{class:'dhead'},el('h1',{text:'Domains'}),el('p',{text:'The 14 areas of the official CMA study guide. Open one to see its readings, key concepts and how the exam tests it.'})),
+  return[el('section',{class:'dhead'},el('h1',{text:'Domains'}),el('p',{text:'The 14 areas of the official CMA study guide, grouped by topic. Open one to see its readings, key concepts and how the exam tests it.'})),
     el('div',{class:'search'},ic('search'),inp),results];
 }
 function domainRow(s,sub){const c=tally(linksOf(SECS.indexOf(s)));
-  return el('a',{class:'di',href:'#'+s.key},el('span',{class:'n',text:s.num?String(s.num):'—'}),el('span',{class:'t'},nameOf(s),el('small',{text:sub})),
-    el('span',{class:'p'},el('span',{text:c.done+' / '+c.n+' mastered'}),progBar(c)),el('span',{class:'chev'},ic('chev')))}
+  return el('a',{class:'di',href:'#'+s.key},el('span',{class:'t'},nameOf(s),el('small',{text:sub})),
+    el('span',{class:'p'},s.num?badge(domState(s)):el('span'),el('span',{class:'small muted',text:c.done+' / '+c.n+' mastered'}),progBar(c)),el('span',{class:'chev'},ic('chev')))}
 function domainList(){
-  return[el('div',{class:'card dl',style:'margin-bottom:28px'},domainRow(START,'Start here · practice exam, study guide, registration')),
-    el('div',{class:'card dl'},DOMS.map(s=>domainRow(s,'Week '+(weekOf[s.num]||'–')+' · '+s.cl.length+' key concepts')))];
+  return[el('div',{class:'card dl'},domainRow(START,'Start here · practice exam, study guide, registration')),
+    ...TOPICS.map(t=>el('section',null,el('div',{class:'sec-h tight'},el('h2',{text:t.name}),el('span',{class:'muted small',text:t.blurb})),
+      el('div',{class:'card dl'},t.doms.map(s=>domainRow(s,'Domain '+s.num+' in the study guide · '+linksOf(SECS.indexOf(s)).length+' readings · '+s.cl.length+' key concepts')))))];
 }
 function searchResults(){
   const t=q.toLowerCase();const hits=ALL.filter(x=>(x.l.t+' '+x.it.type+' '+x.it.why+' '+(get(x.l.id).n||'')+' '+x.s.title).toLowerCase().includes(t));
   if(!hits.length)return[el('div',{class:'card empty',text:'Nothing matches “'+q+'”. Try a shorter word, such as ALM or sparsity.'})];
   const box=el('div',{class:'card list'});
   SECS.forEach((s,si)=>{const l=hits.filter(x=>x.si===si);if(l.length)box.append(el('div',{class:'grp',text:nameOf(s)}),...l.map(rowNode))});
-  return[el('p',{class:'muted',style:'margin:0 0 12px;font-size:.88rem',text:hits.length+' reading'+(hits.length===1?'':'s')+' found'}),box];
+  return[el('div',null,el('p',{class:'muted',style:'margin:0 0 12px;font-size:.88rem',text:hits.length+' reading'+(hits.length===1?'':'s')+' found'}),box)];
 }
 
 // ---- domain page ----
 function domain(si){
   const s=SECS[si],list=linksOf(si),c=tally(list),ct=conceptTally([s]),isStart=!s.num;
-  const pick=el('select',{class:'pick','aria-label':'Switch domain'},el('option',{value:'start',text:'Official exam resources'}),DOMS.map(d=>el('option',{value:d.key,text:d.num+'. '+d.title})));
+  const pick=el('select',{class:'pick','aria-label':'Switch domain'},el('option',{value:'start',text:'Official exam resources'}),TOPICS.map(t=>el('optgroup',{label:t.name},t.doms.map(d=>el('option',{value:d.key,text:d.title})))));
   pick.value=s.key;pick.addEventListener('change',()=>{dtab='read';listFilter='all';go(pick.value)});
   const head=el('section',{class:'dhead'},
     el('div',{class:'dtop'},el('div',{class:'crumbs'},el('a',{href:'#domains',text:'← All domains'})),pick),
-    el('span',{class:'label',text:isStart?'Before you begin':'Domain '+s.num+' of 14'+(weekOf[s.num]?' · Week '+weekOf[s.num]:'')}),
+    el('span',{class:'label',text:isStart?'Before you begin':topicOf(s).name}),
     el('h1',{text:nameOf(s)}),
     el('p',{text:s.intro[0]||''}),
-    el('div',{class:'dprog'},progBar(c),el('span',{text:c.done+' of '+c.n+' readings mastered'}),s.cl.length?el('span',{text:'· '+ct.d+' of '+ct.n+' concepts'}):null));
+    el('div',{class:'dprog'},s.num?badge(domState(s)):null,progBar(c),el('span',{text:c.done+' of '+c.n+' readings mastered'}),s.cl.length?el('span',{text:'· '+ct.d+' of '+ct.n+' concepts ticked'}):null));
   const tabs=isStart?[['read','Readings',c.n],['about','About the exam',null]]:[['read','Readings',c.n],['concepts','Key concepts',s.cl.length],['focus','Exam focus',null]];
   if(!tabs.some(t=>t[0]===dtab))dtab='read';
   const tabbar=el('div',{class:'ptabs',role:'tablist'},tabs.map(([k,l,n])=>el('button',{role:'tab','aria-selected':String(dtab===k),onclick:()=>{dtab=k;render()}},l,n!=null?el('span',{class:'c',text:String(n)}):null)));
@@ -420,55 +510,65 @@ function domain(si){
     body=el('div',{style:'display:grid;gap:14px'},chips,el('div',{class:'card list'},shown.length?shown.map(rowNode):el('div',{class:'empty',text:'No readings here yet.'})));
   }else if(dtab==='concepts'){
     body=el('div',{style:'display:grid;gap:10px'},el('p',{class:'muted',style:'margin:0;font-size:.9rem',text:'Tick each concept once you could explain it without notes.'}),
-      el('div',{class:'card'},el('ul',{class:'concepts'},s.cl.map((t,i)=>{const id=cid(s,i);const inp=el('input',{type:'checkbox',id:'cb-'+id});inp.checked=get(id).s==='done';inp.addEventListener('change',()=>{setState(id,{s:inp.checked?'done':'todo'});render()});return el('li',null,el('label',{for:'cb-'+id},inp,el('span',{text:t})))}))));
+      el('div',{class:'card'},el('ul',{class:'concepts'},s.cl.map((t,i)=>{const id=cid(s,i);const inp=el('input',{type:'checkbox',id:'cb-'+id});inp.checked=get(id).s==='done';inp.addEventListener('change',()=>{setState(id,{s:inp.checked?'done':'todo'});const y=scrollY;render();scrollTo(0,y)});return el('li',null,el('label',{for:'cb-'+id},inp,el('span',{text:t})))}))));
   }else if(dtab==='focus'){
     body=el('div',{class:'card focus'},el('span',{class:'label',text:'How the exam tests this domain'}),el('p',{text:s.angle}));
   }else{
-    body=el('div',{class:'card focus'},s.intro.slice(1).map(t=>el('p',{text:t})),el('p',{class:'muted',style:'font-size:.92rem',text:'Take the practice exam at the start as a baseline and again in week 6. Set a reading to Studying when you open it, Mastered when you could answer an exam scenario on it, and flag anything to revisit before the exam.'}));
+    body=el('div',{class:'card focus'},s.intro.slice(1).filter(t=>!/^Notes on the links/.test(t)).map(t=>el('p',{text:t})),el('p',{class:'muted',style:'font-size:.92rem',text:'Take the practice exam at the start as a baseline, and again once you’ve worked through the topics.'}));
   }
-  const prev=SECS[si-1],next=SECS[si+1];
+  const pos=isStart?-1:ORDER.indexOf(s),prev=isStart?null:(pos===0?START:ORDER[pos-1]),next=isStart?ORDER[0]:ORDER[pos+1];
+  const reset=()=>{dtab='read';listFilter='all'};
   const pn=el('nav',{class:'pn','aria-label':'Previous and next'},
-    prev?el('a',{class:'card',href:'#'+prev.key,onclick:()=>{dtab='read';listFilter='all'}},el('small',{text:'← Previous'}),el('b',{text:nameOf(prev)})):null,
-    next?el('a',{class:'card r',href:'#'+next.key,onclick:()=>{dtab='read';listFilter='all'}},el('small',{text:'Next →'}),el('b',{text:nameOf(next)})):el('a',{class:'card r',href:'#notes'},el('small',{text:'Next →'}),el('b',{text:'My notes'})));
+    prev?el('a',{class:'card',href:'#'+prev.key,onclick:reset},el('small',{text:'← Previous'}),el('b',{text:nameOf(prev)})):null,
+    next?el('a',{class:'card r',href:'#'+next.key,onclick:reset},el('small',{text:'Next →'}),el('b',{text:nameOf(next)})):el('a',{class:'card r',href:'#notes'},el('small',{text:'Next →'}),el('b',{text:'My notes'})));
   return[head,el('section',{style:'display:grid;gap:18px'},tabbar,body),pn];
 }
 
 function rowNode(x){
   const id=x.l.id,v=get(id);
-  const sel=el('select',{class:'status','data-s':v.s,'aria-label':'Progress on '+x.l.t},['todo','doing','done'].map(k=>el('option',{value:k,text:ST[k]})));
-  sel.value=v.s;sel.addEventListener('change',()=>{setState(id,{s:sel.value});refreshRow(id)});
+  const steps=el('div',{class:'steps',role:'radiogroup','aria-label':'Progress on '+x.l.t},['todo','doing','done'].map(k=>el('button',{type:'button',role:'radio','data-v':k,'aria-checked':String(v.s===k),onclick:()=>{if(get(id).s!==k){setState(id,{s:k});refreshRow(id)}}},ic(k),el('span',{text:ST[k]}))));
   const fl=el('button',{class:'flag','aria-pressed':String(!!v.f),'aria-label':v.f?'Remove revision flag':'Flag for revision',title:v.f?'Flagged for revision':'Flag for revision',onclick:()=>{setState(id,{f:!get(id).f});refreshRow(id);toast(get(id).f?'Flagged for revision':'Flag removed')}},ic('flag'));
   const a=el('a',{class:'t',href:safe(x.l.u),target:'_blank',rel:'noopener'},x.l.t,ic('ext'));
   a.addEventListener('click',()=>{if(get(id).s==='todo'){setState(id,{s:'doing'});setTimeout(()=>refreshRow(id),50);toast('Marked as Studying')}});
-  const node=el('div',{class:'it','data-s':v.s,id:'r-'+id},el('div',{class:'ih'},el('div',null,a,el('div',{class:'why'},el('b',{text:x.it.type+' · '}),x.it.why)),el('div',{class:'ctl'},sel,fl)));
+  const node=el('div',{class:'it','data-s':v.s,id:'r-'+id},el('div',{class:'ih'},el('div',null,a,el('div',{class:'why'},el('b',{text:x.it.type+' · '}),x.it.why)),el('div',{class:'ctl'},steps,fl)));
   const has=v.n&&v.n.trim(),nr=el('div',{class:'nrow'});
   if(openNotes.has(id)){
-    const ta=el('textarea',{id:'n-'+id,placeholder:'Key rules, Planual numbers, the trap an exam question could set…','aria-label':'Notes on '+x.l.t});ta.value=v.n||'';
-    const sv=el('span',{class:'saved',text:has?'Saved':''});
+    const ta=el('textarea',{id:'n-'+id,placeholder:'Type your note. It saves as you type.','aria-label':'Note on '+x.l.t});ta.value=v.n||'';
+    const sv=el('span',{class:'saved',text:has?'Saved':'Saves automatically'});
     ta.addEventListener('input',()=>{sv.textContent='Saving…';queueNote(id,ta.value,sv)});
-    ta.addEventListener('blur',()=>setTimeout(()=>{if(dirty&&!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))render()},0));
-    nr.append(ta,el('button',{class:'btn',style:'padding:6px 14px;font-size:.84rem',text:'Done',onclick:()=>{flushNote(id,ta.value);openNotes.delete(id);refreshRow(id)}}),sv);
+    ta.addEventListener('blur',()=>{flushNote(id,ta.value);openNotes.delete(id);setTimeout(()=>{if(!(document.activeElement&&document.activeElement.tagName==='TEXTAREA'))render();else refreshRow(id)},0)});
+    nr.append(ta,sv);
+  }else if(has){
+    nr.append(el('button',{class:'note',type:'button',title:'Edit note','aria-label':'Edit note on '+x.l.t,onclick:()=>openNote(id)},v.n));
   }else{
-    if(has)nr.append(el('div',{class:'note',text:v.n}));
-    nr.append(el('button',{class:'lnk',text:has?'Edit note':'Add note',onclick:()=>{openNotes.add(id);refreshRow(id);const t=document.getElementById('n-'+id);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}));
+    nr.append(el('button',{class:'lnk',type:'button',text:'+ Add a note',onclick:()=>openNote(id)}));
   }
   node.append(nr);return node;
 }
-function refreshRow(id){const ae=document.activeElement;if(!(ae&&ae.tagName==='TEXTAREA')&&!(ae&&ae.id==='q')){const y=scrollY;render();scrollTo(0,y);const f=document.querySelector('#r-'+id+' select.status');return}const o=document.getElementById('r-'+id);const x=ALL.find(y=>y.l.id===id);if(o&&x)o.replaceWith(rowNode(x))}
+function openNote(id){openNotes.add(id);const o=document.getElementById('r-'+id),x=ALL.find(y=>y.l.id===id);if(o&&x)o.replaceWith(rowNode(x));const t=document.getElementById('n-'+id);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+function refreshRow(id){const ae=document.activeElement;if(!(ae&&ae.tagName==='TEXTAREA')&&!(ae&&ae.id==='q')){const y=scrollY;render();scrollTo(0,y);const b=document.querySelector('#r-'+id+' [aria-checked="true"]');if(b&&ae&&ae.closest&&ae.closest('#r-'+id))b.focus();return}const o=document.getElementById('r-'+id);const x=ALL.find(y=>y.l.id===id);if(o&&x)o.replaceWith(rowNode(x))}
 
 // ---- my notes ----
+function allNotesText(){let s='';SECS.forEach((sec,si)=>{const l=linksOf(si).filter(x=>(get(x.l.id).n||'').trim());if(!l.length)return;s+=nameOf(sec)+'\n';l.forEach(x=>{s+='• '+x.l.t+'\n  '+get(x.l.id).n.trim().split('\n').join('\n  ')+'\n'});s+='\n'});return s.trim()}
+function copyNotes(){const t=allNotesText();if(!t){toast('You have no notes yet');return}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('All notes copied. Paste them into Google Docs, Notion or OneNote.'),()=>toast('Copying isn’t allowed here. Use Download notes instead.'));else toast('Copying isn’t allowed here. Use Download notes instead.')}
 function notebook(){
   const all=tally(ALL);
-  const out=[el('section',{class:'dhead'},el('h1',{text:'My notes'}),el('p',{text:'Everything you flagged or wrote notes on, grouped by domain. Use it for your final review.'}),
-    el('div',{class:'tools',style:'margin-top:6px'},el('button',{class:'btn primary',text:'Export notes',onclick:exportNotes}),el('button',{class:'btn',text:'Back up progress',onclick:backup}),el('label',{class:'btn',for:'restore'},'Restore backup'),restoreInput()),
-    el('p',{style:'font-size:.85rem',text:fuser?'Your notes are saved to your account.':'Your notes are saved in this browser. Back them up to move them to another device.'}))];
+  const opt=(title,text,...btns)=>el('div',{class:'opt'},el('div',null,el('b',{text:title}),el('span',{text:text})),el('div',{class:'tools'},...btns));
+  const sync=el('section',{class:'card sync-card'},
+    el('div',{class:'sc-h'},el('h2',{text:'Keep your notes on every device'}),el('p',{class:'meta',text:fuser?'You’re signed in, so your notes and progress already sync to every device where you sign in.':'Notes save automatically in this browser as you type. To use them on another browser or device, pick one of these.'})),
+    fb?opt(fuser?'Signed in':'Sign in · automatic',fuser?(fuser.email||'Your account')+' · everything syncs live':'Your notes and progress follow you everywhere you sign in. Recommended.',fuser?el('a',{class:'btn',href:'#signin',text:'Account'}):el('a',{class:'btn primary',href:'#signin',text:'Sign in'})):null,
+    opt('Backup file · manual','Download one file, then open My notes on the other device and restore it.',el('button',{class:'btn',text:'Download backup',onclick:backup}),el('label',{class:'btn',for:'restore'},'Restore'),restoreInput()),
+    opt('Copy to your own notes app','Copy every note to paste into Google Docs, Notion or OneNote, or download them as a Markdown file.',el('button',{class:'btn',text:'Copy all notes',onclick:copyNotes}),el('button',{class:'btn',text:'Download notes',onclick:exportNotes})));
   const box=el('div',{class:'card list'});let any=false;
   SECS.forEach((s,si)=>{const list=linksOf(si).filter(x=>{const v=get(x.l.id);return v.f||(v.n&&v.n.trim())});if(!list.length)return;any=true;
     box.append(el('div',{class:'grp',text:nameOf(s)}),...list.map(rowNode))});
-  if(!any)box.append(el('div',{class:'empty',text:'Nothing yet. Flag a reading or add a note from any domain and it will appear here.'}));
-  out.push(el('section',null,el('div',{class:'sec-h'},el('h2',{text:all.flag+' flagged · '+all.notes+' with notes'})),box));
-  return out;
+  if(!any)box.append(el('div',{class:'empty',text:'Nothing yet. Add a note or flag a reading from any domain and it will appear here.'}));
+  return[el('section',{class:'dhead'},el('h1',{text:'My notes'}),el('p',{text:'Every reading you flagged or wrote a note on, grouped by domain.'})),
+    el('section',null,el('div',{class:'sec-h'},el('h2',{text:all.notes+' note'+(all.notes===1?'':'s')+' · '+all.flag+' flagged'})),box),
+    sync];
 }
+
 // ---- persistence ----
 function setState(id,patch){state[id]=Object.assign({},get(id),patch,{at:Date.now()});cache();write(id)}
 // Cloud sync (Firebase). Off until firebase-config.js holds a project config; the site then works in browser-only mode.
@@ -556,7 +656,7 @@ function googleSignIn(){authRun(async()=>{const pr=new firebase.auth.GoogleAuthP
 function signinView(){
   const head=el('section',{class:'dhead'},el('span',{class:'eyebrow',text:'Your account'}),el('h1',{text:fuser?'You’re signed in':'Sign in to save your progress'}),
     el('p',{text:fuser?'Your statuses, flags, concept ticks and notes are saved to your account and sync on every device where you sign in.':'Create a free account to keep your statuses, flags, concept ticks and notes on every browser and device. Anything you’ve already done here is added to your account when you sign in.'}));
-  if(!fb)return[head,el('section',{class:'panel'},el('p',{class:'none',text:'Accounts aren’t available on this copy of the hub. Your progress is saved in this browser; use Back up progress in My notes to move it.'}))];
+  if(!fb)return[head,el('section',{class:'panel'},el('p',{class:'none',text:'Accounts aren’t available on this copy of the hub. Your progress is saved in this browser; use the backup file in My notes to move it.'}))];
   if(fuser){
     return[head,el('section',{class:'panel auth'},el('div',{class:'pb'},
       el('p',null,'Signed in as ',el('b',{text:fuser.email||fuser.displayName||'your account'})),
@@ -596,6 +696,7 @@ function exportNotes(){
 // ---- wire up ----
 window.addEventListener('hashchange',()=>{const k=route();if(k!=='domains')q='';listFilter='all';render();window.scrollTo(0,0)});
 $('#acct').addEventListener('click',()=>go('signin'));
+$('#theme').addEventListener('click',toggleTheme);paintTheme();
 loadLocal();render();connect();
 })();
 </script>
