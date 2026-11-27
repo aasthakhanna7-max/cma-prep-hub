@@ -215,6 +215,8 @@ textarea{width:100%;min-height:100px;padding:10px 12px;border:1px solid var(--li
 .gbtn .g{font:700 1rem var(--f-head);color:var(--link)}
 .or{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:.8rem}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.notice{padding:14px 16px;border-radius:10px;background:var(--doing-soft);color:var(--ink);font-size:.9rem;line-height:1.5}
+.notice b{color:var(--doing)}
 .err{color:var(--flag);background:var(--flag-soft);padding:9px 12px;border-radius:8px;font-size:.86rem}
 .nudge{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--accent-soft);border-radius:var(--r);font-size:.92rem}
 .small{font-size:.82rem}
@@ -406,7 +408,7 @@ button.note:hover{border-color:var(--line)}
     <div class="right">
       <span class="sync" id="sync" data-k="wait" title="Where your progress is saved"><i></i><span id="syncT">Loading…</span></span>
       <button class="iconbtn" id="theme" type="button" aria-label="Switch appearance"></button>
-      <button class="acct" id="acct" type="button" hidden>Sign in</button>
+      <button class="acct" id="acct" type="button">Sign in</button>
     </div>
   </div>
 </header>
@@ -807,7 +809,7 @@ const NICK='cma-nick';
 function boardName(id){return id==='mock'?'Mock exam':SECS.find(s=>'q'+s.num===id).title+' quiz'}
 function postScore(bid,score,total){
   const box=el('section',{class:'card post'});
-  if(!fb){box.append(el('p',{class:'meta',text:'Leaderboards appear once accounts are switched on for this hub.'}));return box}
+  if(!fb){box.append(el('div',{class:'notice'},el('b',{text:'Leaderboards are not connected yet.'}),el('span',{text:' Your score is saved to your own progress, but it can’t be posted until sign-in is switched on for this hub. Signing in with Google will then add your name here.'})));return box}
   if(!fuser){box.append(el('div',{class:'row2 spread'},el('p',{class:'meta',text:'Sign in to put your score on the leaderboard.'}),el('a',{class:'btn primary',href:'#signin',text:'Sign in'})));return box}
   let nick='';try{nick=localStorage.getItem(NICK)||''}catch(e){}
   const inp=el('input',{type:'text',id:'nick',maxlength:'30',placeholder:'Name to show, e.g. Priya K.','aria-label':'Name to show on the leaderboard'});inp.value=nick;
@@ -826,7 +828,7 @@ function postScore(bid,score,total){
 }
 let lbUnsub=null;
 function leaderboardView(bid){
-  const body=el('div',{class:'card list'},el('div',{class:'empty',text:fb?'Loading…':'Leaderboards appear once accounts are switched on for this hub.'}));
+  const body=fb?el('div',{class:'card list'},el('div',{class:'empty',text:'Loading…'})):el('div',{class:'notice'},el('b',{text:'Leaderboards are not connected yet.'}),el('span',{text:' Your score is saved to your own progress, but it can’t be posted until sign-in is switched on for this hub. Signing in with Google will then add your name here.'}));
   if(lbUnsub){lbUnsub();lbUnsub=null}
   if(fb){
     lbUnsub=fb.fs.collection('boards').doc(bid).collection('scores').orderBy('pct','desc').limit(25).onSnapshot(snap=>{
@@ -931,7 +933,7 @@ function googleSignIn(){authRun(async()=>{const pr=new firebase.auth.GoogleAuthP
 function signinView(){
   const head=el('section',{class:'dhead'},el('span',{class:'eyebrow',text:'Your account'}),el('h1',{text:fuser?'You’re signed in':'Sign in to save your progress'}),
     el('p',{text:fuser?'Your statuses, flags, concept ticks and notes are saved to your account and sync on every device where you sign in.':'Create a free account to keep your statuses, flags, concept ticks and notes on every browser and device. Anything you’ve already done here is added to your account when you sign in.'}));
-  if(!fb)return[head,el('section',{class:'panel'},el('p',{class:'none',text:'Accounts aren’t available on this copy of the hub. Your progress is saved in this browser; use the backup file in My notes to move it.'}))];
+  if(!fb)return[head,el('section',{class:'panel auth'},el('div',{class:'pb'},el('button',{class:'btn gbtn wide',type:'button',disabled:''},el('span',{class:'g',text:'G'}),'Continue with Google'),el('div',{class:'notice'},el('b',{text:'Sign-in is being set up.'}),el('span',{text:' Google sign-in and leaderboards switch on once this hub is connected to its account service. Until then your progress is saved in this browser; use the backup file in My notes to move it.'}))))];
   if(fuser){
     return[head,el('section',{class:'panel auth'},el('div',{class:'pb'},
       el('p',null,'Signed in as ',el('b',{text:fuser.email||fuser.displayName||'your account'})),
